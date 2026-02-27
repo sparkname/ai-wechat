@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>WeChat-Style Profile Final</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              "wechat-bg": "#EDEDED",
+              "wechat-spacer": "#F7F7F7",
+              "wechat-green": "#07c160",
+              "wechat-text-main": "#191919",
+              "wechat-text-sec": "#7f7f7f",
+            },
+            fontFamily: {
+              "display": ["Plus Jakarta Sans", "sans-serif"]
+            },
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-filled {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            font-family: 'Material Symbols Outlined';
+        }.border-b-hairline {
+            border-bottom-width: 0.5px;
+            border-color: rgba(0,0,0,0.1);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(667px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-wechat-bg font-sans min-h-screen flex flex-col overflow-x-hidden text-wechat-text-main pb-24">
+<div class="bg-white pt-14 pb-10 px-6 mb-2 flex items-center justify-between">
+<div class="flex items-center gap-5">
+<div class="w-16 h-16 rounded-[6px] overflow-hidden bg-gray-200 shrink-0">
+<img alt="Profile picture of Alex Chen" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAQIcOSn8jVKEJIlVpoq4dLxHEvXzIvfSg2Y6x_Ty4SHV5J0UhUzmXCinGwmxq3_QPE3T9RpU3D9HOHjj_er1PE-1ftR4wINtmztYYDWSTN29P2Qny7Gb1vx7abmPtWHoXzxWI3WjW8919YHeGW30zsep69J-sqcvs9BTEQhEd0DBx69Jh_XmvBkPnDFOsZ6YmeUxUfKAkmpMFbJeE5FMo9G5877itZuLM_PWgs_jVYOD4DLW7QzzVEUDmidxPQyt4w79qocdCuWQA"/>
+</div>
+<div class="flex flex-col justify-center gap-1.5">
+<h2 class="text-[22px] font-bold text-black leading-tight">Alex Chen</h2>
+<div class="flex items-center justify-between w-full min-w-[200px]">
+<p class="text-wechat-text-sec text-sm">AI ID: alex_850</p>
+<div class="flex items-center gap-4 text-wechat-text-sec">
+<span class="material-symbols-outlined text-xl">qr_code_2</span>
+<span class="material-symbols-outlined text-gray-400 text-lg">arrow_forward_ios</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-white mb-2">
+<button class="w-full flex items-center justify-between px-4 py-3.5 active:bg-gray-50 transition-colors">
+<div class="flex items-center gap-4">
+<span class="material-symbols-filled text-wechat-green text-2xl">bolt</span>
+<span class="text-[16px] text-black font-normal">Social Energy &amp; Level</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-xs text-wechat-text-sec">Lv.5</span>
+<span class="w-2 h-2 rounded-full bg-red-500"></span>
+<span class="material-symbols-outlined text-gray-400 text-sm font-bold">arrow_forward_ios</span>
+</div>
+</button>
+</div>
+<div class="bg-white mb-2 flex flex-col">
+<button class="w-full flex items-center justify-between px-4 py-3.5 border-b-hairline active:bg-gray-50 transition-colors ml-4 pr-4 border-l-0 border-r-0 border-t-0 pl-0">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-orange-500 text-2xl">bar_chart</span>
+<span class="text-[16px] text-black font-normal">Statistics</span>
+</div>
+<span class="material-symbols-outlined text-gray-400 text-sm font-bold">arrow_forward_ios</span>
+</button>
+<button class="w-full flex items-center justify-between px-4 py-3.5 active:bg-gray-50 transition-colors">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-blue-500 text-2xl">notifications</span>
+<span class="text-[16px] text-black font-normal">Notifications</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-red-500"></span>
+<span class="material-symbols-outlined text-gray-400 text-sm font-bold">arrow_forward_ios</span>
+</div>
+</button>
+</div>
+<div class="bg-white mb-2 flex flex-col">
+<button class="w-full flex items-center justify-between px-4 py-3.5 border-b-hairline active:bg-gray-50 transition-colors ml-4 pr-4 border-l-0 border-r-0 border-t-0 pl-0">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-yellow-500 text-2xl">cleaning_services</span>
+<span class="text-[16px] text-black font-normal">Clear Cache</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-sm text-wechat-text-sec">128MB</span>
+<span class="material-symbols-outlined text-gray-400 text-sm font-bold">arrow_forward_ios</span>
+</div>
+</button>
+<button class="w-full flex items-center justify-between px-4 py-3.5 active:bg-gray-50 transition-colors">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-blue-600 text-2xl">info</span>
+<span class="text-[16px] text-black font-normal">About Us</span>
+</div>
+<span class="material-symbols-outlined text-gray-400 text-sm font-bold">arrow_forward_ios</span>
+</button>
+</div>
+<div class="bg-white mb-8 flex flex-col">
+<button class="w-full flex items-center justify-between px-4 py-3.5 active:bg-gray-50 transition-colors">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-blue-400 text-2xl">settings</span>
+<span class="text-[16px] text-black font-normal">Settings</span>
+</div>
+<span class="material-symbols-outlined text-gray-400 text-sm font-bold">arrow_forward_ios</span>
+</button>
+</div>
+<div class="fixed bottom-0 w-full z-40 bg-[#F7F7F7] border-t border-gray-200 px-6 pb-6 pt-2">
+<div class="flex justify-between items-center">
+<a class="flex flex-col items-center justify-center gap-0.5 text-black hover:text-wechat-green transition-colors w-16" href="#">
+<span class="material-symbols-outlined text-[26px] font-light">chat_bubble_outline</span>
+<span class="text-[10px] font-medium tracking-tight">Chats</span>
+</a>
+<a class="flex flex-col items-center justify-center gap-0.5 text-black hover:text-wechat-green transition-colors w-16" href="#">
+<span class="material-symbols-outlined text-[26px] font-light">people_outline</span>
+<span class="text-[10px] font-medium tracking-tight">Contacts</span>
+</a>
+<a class="flex flex-col items-center justify-center gap-0.5 text-black hover:text-wechat-green transition-colors w-16" href="#">
+<span class="material-symbols-outlined text-[26px] font-light">explore</span>
+<span class="text-[10px] font-medium tracking-tight">Discover</span>
+</a>
+<a class="flex flex-col items-center justify-center gap-0.5 text-wechat-green w-16" href="#">
+<span class="material-symbols-filled text-[26px]">person</span>
+<span class="text-[10px] font-medium tracking-tight">Me</span>
+</a>
+</div>
+</div>
+
+</body></html>

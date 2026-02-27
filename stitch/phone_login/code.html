@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>手机号登录 - AI陪聊伴侣</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          "wechat-green": "#07C160",
+          "wechat-green-press": "#06AD56",
+          "wechat-green-light": "#E8F8EE",
+          "wechat-bg": "#EDEDED",
+          "wechat-text": "#191919",
+        },
+        fontFamily: {
+          "display": ["Plus Jakarta Sans", "Noto Sans SC", "sans-serif"]
+        },
+      },
+    },
+  }
+</script>
+<style>
+  body { min-height: max(884px, 100dvh); }
+  .code-input:focus {
+    border-color: #07C160;
+    box-shadow: 0 0 0 2px rgba(7, 193, 96, 0.15);
+  }
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-4px); }
+    40%, 80% { transform: translateX(4px); }
+  }
+  .shake { animation: shake 0.4s ease-in-out; }
+</style>
+</head>
+<body class="font-display bg-white text-wechat-text flex flex-col min-h-screen">
+
+  <!-- 顶部导航栏 -->
+  <header class="flex-none bg-white pt-12 pb-3 px-4 flex items-center justify-between">
+    <button class="flex items-center justify-center size-10 -ml-2 hover:bg-black/5 rounded-full transition-colors">
+      <span class="material-symbols-outlined text-[24px] text-black">arrow_back_ios_new</span>
+    </button>
+    <h1 class="text-[17px] font-semibold">手机号登录</h1>
+    <div class="size-10"></div>
+  </header>
+
+  <!-- 主体内容 -->
+  <div class="flex-1 px-6 pt-8">
+
+    <!-- 步骤1: 手机号输入 -->
+    <div id="step1">
+      <h2 class="text-[24px] font-bold mb-2">输入手机号</h2>
+      <p class="text-[14px] text-gray-400 mb-8">未注册的手机号将自动创建账户</p>
+
+      <!-- 手机号输入框 -->
+      <div class="mb-6">
+        <div id="phoneInputWrapper" class="flex items-center border-b-2 border-gray-200 pb-3 transition-colors focus-within:border-wechat-green">
+          <span class="text-[16px] text-gray-500 mr-3 font-medium">+86</span>
+          <div class="w-px h-5 bg-gray-300 mr-3"></div>
+          <input id="phoneInput" type="tel" maxlength="11" placeholder="请输入手机号" class="flex-1 text-[18px] font-medium outline-none border-none bg-transparent placeholder-gray-300 tracking-wider" oninput="onPhoneInput()"/>
+          <button id="clearPhone" class="hidden size-6 bg-gray-200 rounded-full flex items-center justify-center" onclick="clearPhoneInput()">
+            <span class="material-symbols-outlined text-gray-400 text-[16px]">close</span>
+          </button>
+        </div>
+        <p id="phoneError" class="text-[12px] text-red-500 mt-2 hidden">请输入正确的11位手机号</p>
+      </div>
+
+      <!-- 获取验证码按钮 -->
+      <button id="getCodeBtn" class="w-full h-[48px] bg-gray-200 text-gray-400 text-[16px] font-semibold rounded-full transition-all cursor-not-allowed" disabled onclick="sendCode()">
+        获取验证码
+      </button>
+    </div>
+
+    <!-- 步骤2: 验证码输入 -->
+    <div id="step2" class="hidden">
+      <h2 class="text-[24px] font-bold mb-2">输入验证码</h2>
+      <p class="text-[14px] text-gray-400 mb-1">验证码已发送至 <span id="phoneDisplay" class="text-wechat-text font-medium"></span></p>
+      <p class="text-[13px] text-gray-400 mb-8">验证码5分钟内有效</p>
+
+      <!-- 6位验证码输入格 -->
+      <div id="codeInputGroup" class="flex gap-3 mb-6 justify-center">
+        <input type="text" maxlength="1" class="code-input w-12 h-14 text-center text-[24px] font-bold border-2 border-gray-200 rounded-xl bg-gray-50/50 outline-none transition-all" data-index="0"/>
+        <input type="text" maxlength="1" class="code-input w-12 h-14 text-center text-[24px] font-bold border-2 border-gray-200 rounded-xl bg-gray-50/50 outline-none transition-all" data-index="1"/>
+        <input type="text" maxlength="1" class="code-input w-12 h-14 text-center text-[24px] font-bold border-2 border-gray-200 rounded-xl bg-gray-50/50 outline-none transition-all" data-index="2"/>
+        <input type="text" maxlength="1" class="code-input w-12 h-14 text-center text-[24px] font-bold border-2 border-gray-200 rounded-xl bg-gray-50/50 outline-none transition-all" data-index="3"/>
+        <input type="text" maxlength="1" class="code-input w-12 h-14 text-center text-[24px] font-bold border-2 border-gray-200 rounded-xl bg-gray-50/50 outline-none transition-all" data-index="4"/>
+        <input type="text" maxlength="1" class="code-input w-12 h-14 text-center text-[24px] font-bold border-2 border-gray-200 rounded-xl bg-gray-50/50 outline-none transition-all" data-index="5"/>
+      </div>
+
+      <!-- 验证码错误提示 -->
+      <p id="codeError" class="text-[12px] text-red-500 text-center mb-4 hidden">验证码错误或已过期</p>
+
+      <!-- 重发倒计时 -->
+      <div class="text-center">
+        <button id="resendBtn" class="text-[14px] text-gray-400 transition-colors" disabled>
+          <span id="countdown">60秒后可重新获取</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 bg-black/70 text-white text-[14px] px-5 py-2.5 rounded-lg z-50 transition-all opacity-0 pointer-events-none">
+  </div>
+
+  <script>
+    const phoneInput = document.getElementById('phoneInput');
+    const getCodeBtn = document.getElementById('getCodeBtn');
+    const clearPhone = document.getElementById('clearPhone');
+    const phoneError = document.getElementById('phoneError');
+    const step1 = document.getElementById('step1');
+    const step2 = document.getElementById('step2');
+    const codeInputs = document.querySelectorAll('.code-input');
+    const resendBtn = document.getElementById('resendBtn');
+    const countdownEl = document.getElementById('countdown');
+    let timer = null;
+    let seconds = 60;
+
+    function onPhoneInput() {
+      const val = phoneInput.value.replace(/\D/g, '');
+      phoneInput.value = val;
+      clearPhone.classList.toggle('hidden', val.length === 0);
+      phoneError.classList.add('hidden');
+
+      if (val.length === 11 && /^1\d{10}$/.test(val)) {
+        getCodeBtn.disabled = false;
+        getCodeBtn.classList.remove('bg-gray-200', 'text-gray-400', 'cursor-not-allowed');
+        getCodeBtn.classList.add('bg-wechat-green', 'text-white', 'hover:bg-wechat-green-press', 'active:bg-wechat-green-press', 'shadow-sm');
+      } else {
+        getCodeBtn.disabled = true;
+        getCodeBtn.classList.add('bg-gray-200', 'text-gray-400', 'cursor-not-allowed');
+        getCodeBtn.classList.remove('bg-wechat-green', 'text-white', 'hover:bg-wechat-green-press', 'active:bg-wechat-green-press', 'shadow-sm');
+      }
+    }
+
+    function clearPhoneInput() {
+      phoneInput.value = '';
+      clearPhone.classList.add('hidden');
+      phoneInput.focus();
+      onPhoneInput();
+    }
+
+    function sendCode() {
+      const phone = phoneInput.value;
+      if (!/^1\d{10}$/.test(phone)) {
+        phoneError.classList.remove('hidden');
+        document.getElementById('phoneInputWrapper').classList.add('shake');
+        setTimeout(() => document.getElementById('phoneInputWrapper').classList.remove('shake'), 400);
+        return;
+      }
+
+      // 显示步骤2
+      document.getElementById('phoneDisplay').textContent = phone.replace(/(\d{3})\d{4}(\d{4})/, '$1****$2');
+      step1.classList.add('hidden');
+      step2.classList.remove('hidden');
+      codeInputs[0].focus();
+      startCountdown();
+    }
+
+    function startCountdown() {
+      seconds = 60;
+      resendBtn.disabled = true;
+      resendBtn.classList.remove('text-wechat-green');
+      resendBtn.classList.add('text-gray-400');
+      timer = setInterval(() => {
+        seconds--;
+        countdownEl.textContent = `${seconds}秒后可重新获取`;
+        if (seconds <= 0) {
+          clearInterval(timer);
+          countdownEl.textContent = '重新获取验证码';
+          resendBtn.disabled = false;
+          resendBtn.classList.add('text-wechat-green');
+          resendBtn.classList.remove('text-gray-400');
+        }
+      }, 1000);
+    }
+
+    resendBtn.addEventListener('click', () => {
+      if (!resendBtn.disabled) {
+        showToast('验证码已重新发送');
+        startCountdown();
+      }
+    });
+
+    // 验证码输入框逻辑
+    codeInputs.forEach((input, index) => {
+      input.addEventListener('input', (e) => {
+        const val = e.target.value.replace(/\D/g, '');
+        e.target.value = val.slice(0, 1);
+        document.getElementById('codeError').classList.add('hidden');
+
+        if (val && index < 5) {
+          codeInputs[index + 1].focus();
+        }
+
+        // 检查是否全部填完
+        const code = Array.from(codeInputs).map(i => i.value).join('');
+        if (code.length === 6) {
+          verifyCode(code);
+        }
+      });
+
+      input.addEventListener('keydown', (e) => {
+        if (e.key === 'Backspace' && !e.target.value && index > 0) {
+          codeInputs[index - 1].focus();
+          codeInputs[index - 1].value = '';
+        }
+      });
+
+      input.addEventListener('focus', () => {
+        input.select();
+      });
+
+      // 粘贴支持
+      input.addEventListener('paste', (e) => {
+        e.preventDefault();
+        const paste = (e.clipboardData || window.clipboardData).getData('text').replace(/\D/g, '').slice(0, 6);
+        paste.split('').forEach((char, i) => {
+          if (codeInputs[i]) codeInputs[i].value = char;
+        });
+        if (paste.length === 6) verifyCode(paste);
+        else if (paste.length > 0) codeInputs[Math.min(paste.length, 5)].focus();
+      });
+    });
+
+    function verifyCode(code) {
+      // 模拟验证
+      showToast('正在验证...');
+      setTimeout(() => {
+        if (code === '888888') {
+          showToast('登录成功！正在进入...');
+        } else {
+          document.getElementById('codeError').classList.remove('hidden');
+          const group = document.getElementById('codeInputGroup');
+          group.classList.add('shake');
+          setTimeout(() => group.classList.remove('shake'), 400);
+        }
+      }, 1000);
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0');
+      toast.classList.add('opacity-100');
+      setTimeout(() => {
+        toast.classList.remove('opacity-100');
+        toast.classList.add('opacity-0');
+      }, 2000);
+    }
+  </script>
+
+</body></html>

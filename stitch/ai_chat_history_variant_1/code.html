@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AI Friend Contacts List</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#07c060",
+              "primary-dark": "#05a650",
+              "wechat-bg": "#EDEDED",
+              "wechat-item-hover": "#e0e0e0",
+              "wechat-divider": "#dcdcdc",
+            },
+            fontFamily: {
+              "display": ["Plus Jakarta Sans", "sans-serif"]
+            },
+            boxShadow: {
+              "glow": "0 0 20px -5px rgba(7, 192, 96, 0.3)",
+            }
+          },
+        },
+      }
+    </script>
+<style>
+      .no-scrollbar::-webkit-scrollbar {
+          display: none;
+      }
+      .no-scrollbar {
+          -ms-overflow-style: none;
+          scrollbar-width: none;
+      }
+      body {
+        min-height: max(884px, 100dvh);
+      }
+      .wechat-divider {
+        position: absolute;
+        bottom: 0;
+        left: 76px;right: 0;
+        height: 1px;
+        background-color: rgba(0, 0, 0, 0.08);
+      }
+      .avatar-sq {
+        border-radius: 6px;
+      }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-[#EDEDED] min-h-screen font-display flex flex-col overflow-hidden text-slate-900 antialiased">
+<div class="sticky top-0 z-20 bg-[#EDEDED]/95 backdrop-blur-md pt-12 pb-2 px-0">
+<div class="flex items-center justify-between px-4 mb-3">
+<h1 class="text-[17px] font-semibold text-black tracking-tight mx-auto">Contacts</h1>
+<button class="absolute right-4 flex items-center justify-center w-8 h-8 rounded-full hover:bg-black/5 text-black transition-colors">
+<span class="material-symbols-outlined text-[26px]">person_add</span>
+</button>
+</div>
+<div class="px-3 pb-2">
+<div class="relative group bg-white rounded-lg">
+<div class="flex items-center justify-center w-full py-1.5">
+<span class="material-symbols-outlined text-gray-400 text-[20px] mr-1">search</span>
+<span class="text-[17px] text-gray-400">Search</span>
+</div>
+</div>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto no-scrollbar pb-24 relative">
+<div class="bg-white mb-0">
+<div class="relative flex items-center gap-3 px-4 py-2.5 active:bg-[#e0e0e0] transition-colors cursor-pointer">
+<div class="w-10 h-10 rounded-[4px] bg-[#fa9d3b] flex items-center justify-center text-white shrink-0">
+<span class="material-symbols-outlined text-[24px] fill-current" style="font-variation-settings: 'FILL' 1;">person_add</span>
+</div>
+<div class="flex-1 min-w-0 py-1.5">
+<h3 class="text-[17px] font-normal text-black">New AI Friends</h3>
+</div>
+<div class="wechat-divider"></div>
+</div>
+<div class="relative flex items-center gap-3 px-4 py-2.5 active:bg-[#e0e0e0] transition-colors cursor-pointer">
+<div class="w-10 h-10 rounded-[4px] bg-primary flex items-center justify-center text-white shrink-0">
+<span class="material-symbols-outlined text-[24px] fill-current" style="font-variation-settings: 'FILL' 1;">groups</span>
+</div>
+<div class="flex-1 min-w-0 py-1.5">
+<h3 class="text-[17px] font-normal text-black">Group Chats</h3>
+</div>
+<div class="wechat-divider"></div>
+</div>
+<div class="relative flex items-center gap-3 px-4 py-2.5 active:bg-[#e0e0e0] transition-colors cursor-pointer">
+<div class="w-10 h-10 rounded-[4px] bg-[#2782D7] flex items-center justify-center text-white shrink-0">
+<span class="material-symbols-outlined text-[24px] fill-current" style="font-variation-settings: 'FILL' 1;">forum</span>
+</div>
+<div class="flex-1 min-w-0 py-1.5">
+<h3 class="text-[17px] font-normal text-black">Topic Square</h3>
+</div>
+</div>
+</div>
+<div class="px-4 py-1 mt-0">
+<p class="text-[12px] font-medium text-gray-500">Starred</p>
+</div>
+<div class="bg-white">
+<div class="relative flex items-center gap-3 px-4 py-2.5 active:bg-[#e0e0e0] transition-colors cursor-pointer">
+<div class="w-10 h-10 avatar-sq bg-cover bg-center shrink-0" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCiLjJnONNFonRYqtiCWWJbLLbUEEFJQVsK_YEeSWVeXDrpsQv05eIilSejqMtFbgJfxoetrREx3pX6CnTjguHZ2v7X6ZCLfHsyEi6rV7vpE8TEZm5mMfhwW2YKMoqzIkJPAGFgHvkcYqtX_Ne8140Bdqm5YDbyRwg1KznURPS7rxYLci-J2gPfz3qklu-bJ3N57yi8oZ6DkbKdko6QL_fL_I2uoXIYVUM9-mBf1dlT_i6khDENx-kgpkMHWLOo0OZ9LSOlGpInbpk')"></div>
+<div class="flex-1 min-w-0 flex items-center gap-2 py-1.5">
+<h3 class="text-[17px] font-normal text-black truncate">Little Sunshine ☀️</h3>
+<span class="px-1.5 py-0.5 rounded text-[10px] font-medium bg-orange-100 text-orange-600 border border-orange-200">Warm Soul</span>
+</div>
+<div class="wechat-divider"></div>
+</div>
+<div class="relative flex items-center gap-3 px-4 py-2.5 active:bg-[#e0e0e0] transition-colors cursor-pointer">
+<div class="w-10 h-10 avatar-sq bg-cover bg-center shrink-0" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBw-nDOtNP7gzxCG6rvNGo8kKcCKAcIqq4RNtBywpfMKlKudGl6CxkN2Ftg0iveIeozzGTbyXPAjX0T_stSPYrLbzPMebspbZqLCuoGRzX7YGi-VyvP8BLyCtwOIMG43ee8pkcCHwkGWeKHvcTpnV9wmVpCWaMysfkCvl8YKgQbZ0gYpFo2l-0Cky31ddwYrs-cGc9ia7hK2HXQa9EKQToHxlGimWFdXJBf3bw_8kbUgqVys96uxIx6BCIYmNK55E5t5X_4TXzBE-Q')"></div>
+<div class="flex-1 min-w-0 flex items-center gap-2 py-1.5">
+<h3 class="text-[17px] font-normal text-black truncate">Evening Breeze</h3>
+<span class="px-1.5 py-0.5 rounded text-[10px] font-medium bg-blue-100 text-blue-600 border border-blue-200">Calm Listener</span>
+</div>
+</div>
+</div>
+<div class="px-4 py-1">
+<p class="text-[12px] font-medium text-gray-500">B</p>
+</div>
+<div class="bg-white">
+<div class="relative flex items-center gap-3 px-4 py-2.5 active:bg-[#e0e0e0] transition-colors cursor-pointer">
+<div class="w-10 h-10 avatar-sq bg-cover bg-center shrink-0" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC2sEDbKMmiH1Ngp2jn3GsjnyQ8x7tc07vmvyBeQl5XuQed6Om1yW6LCk_UCWDg1YMzYhxnDsacuwAXOXeUT7SnYMYtNesqflfb1PBshPBZHefHMm2Zv8ZshK4olKJJszrL__j43vR5VkV7bgSoiF4-Sn8YU70T--FeoBzld89hmN9heBZQ1_o8t-vJ-fT3MEkVEIjcp45k2xDUciwIreuOWA9jHXv0OZmmErUkfeA16TfKWVCFtpsoJETbA_EGShK-CrT_2hrzdi4')"></div>
+<div class="flex-1 min-w-0 flex items-center gap-2 py-1.5">
+<h3 class="text-[17px] font-normal text-black truncate">Bailey</h3>
+<span class="px-1.5 py-0.5 rounded text-[10px] font-medium bg-purple-100 text-purple-600 border border-purple-200">Creative Muse</span>
+</div>
+<div class="wechat-divider"></div>
+</div>
+<div class="relative flex items-center gap-3 px-4 py-2.5 active:bg-[#e0e0e0] transition-colors cursor-pointer">
+<div class="w-10 h-10 avatar-sq bg-gradient-to-br from-indigo-400 to-cyan-400 flex items-center justify-center text-white shrink-0 font-bold">
+                B
+            </div>
+<div class="flex-1 min-w-0 flex items-center gap-2 py-1.5">
+<h3 class="text-[17px] font-normal text-black truncate">Benny the Bot</h3>
+<span class="px-1.5 py-0.5 rounded text-[10px] font-medium bg-gray-100 text-gray-600 border border-gray-200">Helper</span>
+</div>
+</div>
+</div>
+<div class="px-4 py-1">
+<p class="text-[12px] font-medium text-gray-500">L</p>
+</div>
+<div class="bg-white">
+<div class="relative flex items-center gap-3 px-4 py-2.5 active:bg-[#e0e0e0] transition-colors cursor-pointer">
+<div class="w-10 h-10 avatar-sq bg-cover bg-center shrink-0 grayscale" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC0cGj91eiYj3svllSnYLt7npsDKOK6JnwrYuNTuR-e5rQubMQby0R8mWF53cQXCci5-bu0hrwyBmoJ_nYc2ZY8YHrqN9OCt-HZe-8tRxxItS0MuYwltJTaxwn6Vuwf1lH0sl9bPg3kKnzCZgZsw25TRw-6I__9nR1d-sD-0JKKvA-HJS8Mz1tl4mVwPwM6XztrTgF5ViRZ0CJi80Rhx-RpGAoqO2zMBdycHqSKiygGw-q1QVyX1Y-_jVr9O7IpKKycpBSExeLUJ5k')"></div>
+<div class="flex-1 min-w-0 flex items-center gap-2 py-1.5">
+<h3 class="text-[17px] font-normal text-black truncate">Luna</h3>
+<span class="px-1.5 py-0.5 rounded text-[10px] font-medium bg-pink-100 text-pink-600 border border-pink-200">Social Butterfly</span>
+</div>
+<div class="wechat-divider"></div>
+</div>
+<div class="relative flex items-center gap-3 px-4 py-2.5 active:bg-[#e0e0e0] transition-colors cursor-pointer">
+<div class="w-10 h-10 avatar-sq bg-teal-500 flex items-center justify-center text-white shrink-0">
+<span class="material-symbols-outlined text-[20px]">smart_toy</span>
+</div>
+<div class="flex-1 min-w-0 flex items-center gap-2 py-1.5">
+<h3 class="text-[17px] font-normal text-black truncate">Lex AI</h3>
+<span class="px-1.5 py-0.5 rounded text-[10px] font-medium bg-teal-50/80 text-teal-600 border border-teal-100">Tech Guru</span>
+</div>
+</div>
+</div>
+<div class="py-6 text-center">
+<p class="text-gray-400 text-sm">6 AI Friends</p>
+</div>
+<div class="fixed right-1 top-1/2 transform -translate-y-1/2 flex flex-col items-center gap-0.5 text-[10px] font-medium text-gray-500 z-10 select-none">
+<span>↑</span>
+<span>☆</span>
+<span>A</span>
+<span>B</span>
+<span>C</span>
+<span>D</span>
+<span>E</span>
+<span>F</span>
+<span>G</span>
+<span>H</span>
+<span>I</span>
+<span>J</span>
+<span>K</span>
+<span>L</span>
+<span>M</span>
+<span>N</span>
+<span>O</span>
+<span>P</span>
+<span>Q</span>
+<span>R</span>
+<span>S</span>
+<span>T</span>
+<span>U</span>
+<span>V</span>
+<span>W</span>
+<span>X</span>
+<span>Y</span>
+<span>Z</span>
+<span>#</span>
+</div>
+</div>
+<div class="sticky bottom-0 w-full bg-[#f7f7f7]/90 backdrop-blur-xl border-t border-[#c6c6c6] pb-6 pt-2 px-6 z-30">
+<div class="flex justify-between items-end">
+<a class="flex flex-col items-center gap-0.5 group w-16" href="#">
+<div class="flex items-center justify-center p-1 rounded-xl text-gray-500 group-hover:text-primary transition-all duration-300">
+<span class="material-symbols-outlined text-[26px]">chat_bubble_outline</span>
+</div>
+<span class="text-[10px] font-medium text-gray-500 group-hover:text-primary transition-colors">Chats</span>
+</a>
+<a class="flex flex-col items-center gap-0.5 group w-16" href="#">
+<div class="flex items-center justify-center p-1 rounded-xl text-primary transition-all duration-300">
+<span class="material-symbols-outlined text-[26px] fill-current" style="font-variation-settings: 'FILL' 1, 'wght' 400;">group</span>
+</div>
+<span class="text-[10px] font-medium text-primary tracking-wide">Friends</span>
+</a>
+<a class="flex flex-col items-center gap-0.5 group w-16" href="#">
+<div class="flex items-center justify-center p-1 rounded-xl text-gray-500 group-hover:text-primary transition-all duration-300">
+<span class="material-symbols-outlined text-[26px]">shutter_speed</span>
+</div>
+<span class="text-[10px] font-medium text-gray-500 group-hover:text-primary transition-colors">Moments</span>
+</a>
+<a class="flex flex-col items-center gap-0.5 group w-16" href="#">
+<div class="flex items-center justify-center p-1 rounded-xl text-gray-500 group-hover:text-primary transition-all duration-300">
+<span class="material-symbols-outlined text-[26px]">person</span>
+</div>
+<span class="text-[10px] font-medium text-gray-500 group-hover:text-primary transition-colors">Me</span>
+</a>
+</div>
+</div>
+
+</body></html>

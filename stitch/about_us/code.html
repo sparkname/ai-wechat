@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>关于我们 - AI陪聊伴侣</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          "wechat-green": "#07C160",
+          "wechat-green-press": "#06AD56",
+          "wechat-bg": "#EDEDED",
+          "wechat-text": "#191919",
+          "wechat-text-sec": "#7f7f7f",
+        },
+        fontFamily: {
+          "display": ["Plus Jakarta Sans", "Noto Sans SC", "sans-serif"]
+        },
+      },
+    },
+  }
+</script>
+<style>
+  body { min-height: max(884px, 100dvh); }
+  .border-b-hairline { border-bottom-width: 0.5px; border-color: rgba(0,0,0,0.1); }
+</style>
+</head>
+<body class="font-display bg-wechat-bg text-wechat-text flex flex-col min-h-screen">
+
+  <!-- 顶部导航 -->
+  <header class="flex-none bg-wechat-bg/95 backdrop-blur-md border-b border-[#DCDCDC] pt-12 pb-3 px-4 sticky top-0 z-20">
+    <div class="flex items-center justify-between">
+      <button class="flex items-center justify-center size-10 -ml-2 hover:bg-black/5 rounded-full transition-colors">
+        <span class="material-symbols-outlined text-[24px]">arrow_back_ios_new</span>
+      </button>
+      <h1 class="text-[17px] font-semibold">关于我们</h1>
+      <div class="size-10"></div>
+    </div>
+  </header>
+
+  <div class="flex-1 overflow-y-auto">
+
+    <!-- Logo + 版本 -->
+    <div class="flex flex-col items-center pt-12 pb-8">
+      <div class="w-20 h-20 bg-wechat-green rounded-[22px] flex items-center justify-center shadow-md mb-4">
+        <span class="material-symbols-outlined text-white text-[44px]" style="font-variation-settings: 'FILL' 1;">chat</span>
+      </div>
+      <h2 class="text-[20px] font-bold mb-1">AI陪聊伴侣</h2>
+      <p class="text-[14px] text-wechat-text-sec">Version 1.0.0 (Build 2026.02.27)</p>
+    </div>
+
+    <!-- 检查更新 -->
+    <div class="bg-white">
+      <button id="updateBtn" class="w-full flex items-center justify-between px-4 py-4 active:bg-gray-50 transition-colors" onclick="checkUpdate()">
+        <div class="flex items-center gap-3">
+          <span class="material-symbols-outlined text-wechat-green text-[22px]" style="font-variation-settings: 'FILL' 1;">system_update</span>
+          <span class="text-[16px]">检查更新</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span id="updateStatus" class="text-[13px] text-wechat-text-sec"></span>
+          <span class="material-symbols-outlined text-gray-400 text-[16px]">arrow_forward_ios</span>
+        </div>
+      </button>
+    </div>
+
+    <!-- 功能介绍 -->
+    <div class="bg-white mt-2">
+      <div class="px-4 py-3">
+        <p class="text-[13px] text-wechat-text-sec font-medium">功能介绍</p>
+      </div>
+      <button class="w-full flex items-center justify-between px-4 py-3.5 border-b-hairline active:bg-gray-50 transition-colors">
+        <div class="flex items-center gap-3">
+          <span class="material-symbols-outlined text-blue-500 text-[22px]" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+          <span class="text-[16px]">新功能介绍</span>
+        </div>
+        <span class="material-symbols-outlined text-gray-400 text-[16px]">arrow_forward_ios</span>
+      </button>
+      <button class="w-full flex items-center justify-between px-4 py-3.5 active:bg-gray-50 transition-colors">
+        <div class="flex items-center gap-3">
+          <span class="material-symbols-outlined text-orange-500 text-[22px]" style="font-variation-settings: 'FILL' 1;">history</span>
+          <span class="text-[16px]">版本更新日志</span>
+        </div>
+        <span class="material-symbols-outlined text-gray-400 text-[16px]">arrow_forward_ios</span>
+      </button>
+    </div>
+
+    <!-- 法律条款 -->
+    <div class="bg-white mt-2">
+      <div class="px-4 py-3">
+        <p class="text-[13px] text-wechat-text-sec font-medium">法律条款</p>
+      </div>
+      <button class="w-full flex items-center justify-between px-4 py-3.5 border-b-hairline active:bg-gray-50 transition-colors">
+        <div class="flex items-center gap-3">
+          <span class="material-symbols-outlined text-gray-500 text-[22px]" style="font-variation-settings: 'FILL' 1;">description</span>
+          <span class="text-[16px]">用户协议</span>
+        </div>
+        <span class="material-symbols-outlined text-gray-400 text-[16px]">arrow_forward_ios</span>
+      </button>
+      <button class="w-full flex items-center justify-between px-4 py-3.5 active:bg-gray-50 transition-colors">
+        <div class="flex items-center gap-3">
+          <span class="material-symbols-outlined text-gray-500 text-[22px]" style="font-variation-settings: 'FILL' 1;">privacy_tip</span>
+          <span class="text-[16px]">隐私政策</span>
+        </div>
+        <span class="material-symbols-outlined text-gray-400 text-[16px]">arrow_forward_ios</span>
+      </button>
+    </div>
+
+    <!-- 联系我们 -->
+    <div class="bg-white mt-2">
+      <div class="px-4 py-3">
+        <p class="text-[13px] text-wechat-text-sec font-medium">联系我们</p>
+      </div>
+      <div class="px-4 py-3.5 border-b-hairline flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <span class="material-symbols-outlined text-purple-500 text-[22px]" style="font-variation-settings: 'FILL' 1;">mail</span>
+          <span class="text-[16px]">官方邮箱</span>
+        </div>
+        <span class="text-[14px] text-wechat-green">support@aichat.com</span>
+      </div>
+      <div class="px-4 py-3.5 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <span class="material-symbols-outlined text-teal-500 text-[22px]" style="font-variation-settings: 'FILL' 1;">public</span>
+          <span class="text-[16px]">官方网站</span>
+        </div>
+        <span class="text-[14px] text-wechat-green">www.aichat.com</span>
+      </div>
+    </div>
+
+    <!-- 致谢 -->
+    <div class="px-6 py-8 text-center">
+      <p class="text-[12px] text-wechat-text-sec leading-relaxed">
+        感谢每一位用户的支持与陪伴 💚<br/>
+        AI陪聊伴侣，让温暖不缺席
+      </p>
+      <p class="text-[11px] text-gray-400 mt-3">
+        © 2026 AI Chat Companion. All rights reserved.
+      </p>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 bg-black/70 text-white text-[14px] px-5 py-2.5 rounded-lg z-[60] transition-all opacity-0 pointer-events-none"></div>
+
+  <script>
+    function checkUpdate() {
+      const status = document.getElementById('updateStatus');
+      status.textContent = '检查中...';
+      setTimeout(() => {
+        status.textContent = '已是最新版本';
+        showToast('当前已是最新版本 ✓');
+      }, 1500);
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg; t.classList.remove('opacity-0'); t.classList.add('opacity-100');
+      setTimeout(() => { t.classList.remove('opacity-100'); t.classList.add('opacity-0'); }, 2000);
+    }
+  </script>
+
+</body></html>

@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>注销账户 - AI陪聊伴侣</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          "wechat-green": "#07C160",
+          "wechat-green-press": "#06AD56",
+          "wechat-bg": "#EDEDED",
+          "wechat-text": "#191919",
+          "wechat-text-sec": "#7f7f7f",
+          "danger": "#FF3B30",
+        },
+        fontFamily: {
+          "display": ["Plus Jakarta Sans", "Noto Sans SC", "sans-serif"]
+        },
+      },
+    },
+  }
+</script>
+<style>
+  body { min-height: max(884px, 100dvh); }
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-4px); }
+    40%, 80% { transform: translateX(4px); }
+  }
+  .shake { animation: shake 0.4s ease-in-out; }
+</style>
+</head>
+<body class="font-display bg-wechat-bg text-wechat-text flex flex-col min-h-screen">
+
+  <!-- 顶部导航 -->
+  <header class="flex-none bg-wechat-bg/95 backdrop-blur-md border-b border-[#DCDCDC] pt-12 pb-3 px-4 sticky top-0 z-20">
+    <div class="flex items-center justify-between">
+      <button class="flex items-center justify-center size-10 -ml-2 hover:bg-black/5 rounded-full transition-colors">
+        <span class="material-symbols-outlined text-[24px]">arrow_back_ios_new</span>
+      </button>
+      <h1 class="text-[17px] font-semibold">注销账户</h1>
+      <div class="size-10"></div>
+    </div>
+  </header>
+
+  <div class="flex-1 overflow-y-auto px-4 pt-6">
+
+    <!-- 警告卡片 -->
+    <div class="bg-red-50 border border-red-200 rounded-xl p-4 mb-6">
+      <div class="flex items-start gap-3">
+        <span class="material-symbols-outlined text-danger text-[24px] shrink-0 mt-0.5" style="font-variation-settings: 'FILL' 1;">warning</span>
+        <div>
+          <h3 class="text-[16px] font-bold text-danger mb-2">⚠️ 此操作不可恢复</h3>
+          <p class="text-[13px] text-red-700/80 leading-relaxed">
+            注销账户后，以下数据将被<strong>永久删除</strong>且无法恢复：
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 将被删除的数据列表 -->
+    <div class="bg-white rounded-xl overflow-hidden mb-6">
+      <div class="px-4 py-3 border-b border-gray-100">
+        <p class="text-[13px] text-wechat-text-sec font-medium">将被删除的数据</p>
+      </div>
+      <div class="divide-y divide-gray-50">
+        <div class="flex items-center gap-3 px-4 py-3">
+          <span class="material-symbols-outlined text-red-400 text-[20px]" style="font-variation-settings: 'FILL' 1;">chat_bubble</span>
+          <span class="text-[15px]">所有聊天记录和对话内容</span>
+        </div>
+        <div class="flex items-center gap-3 px-4 py-3">
+          <span class="material-symbols-outlined text-red-400 text-[20px]" style="font-variation-settings: 'FILL' 1;">group</span>
+          <span class="text-[15px]">AI好友列表和关系数据</span>
+        </div>
+        <div class="flex items-center gap-3 px-4 py-3">
+          <span class="material-symbols-outlined text-red-400 text-[20px]" style="font-variation-settings: 'FILL' 1;">person</span>
+          <span class="text-[15px]">个人资料和账户信息</span>
+        </div>
+        <div class="flex items-center gap-3 px-4 py-3">
+          <span class="material-symbols-outlined text-red-400 text-[20px]" style="font-variation-settings: 'FILL' 1;">bolt</span>
+          <span class="text-[15px]">能量值和使用统计数据</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 冷静期说明 -->
+    <div class="bg-blue-50 border border-blue-200 rounded-xl p-4 mb-6 flex items-start gap-3">
+      <span class="material-symbols-outlined text-blue-500 text-[20px] shrink-0 mt-0.5" style="font-variation-settings: 'FILL' 1;">info</span>
+      <div>
+        <p class="text-[14px] text-blue-800 font-medium mb-1">7天冷静期</p>
+        <p class="text-[13px] text-blue-700/70 leading-relaxed">
+          提交注销申请后，有7天冷静期。在此期间重新登录即可撤销注销。冷静期结束后将永久删除所有数据。
+        </p>
+      </div>
+    </div>
+
+    <!-- 身份验证 -->
+    <div class="bg-white rounded-xl overflow-hidden mb-6">
+      <div class="px-4 py-3 border-b border-gray-100">
+        <p class="text-[13px] text-wechat-text-sec font-medium">身份验证</p>
+      </div>
+      <div class="px-4 py-4">
+        <!-- 手机号 -->
+        <div class="mb-4">
+          <label class="text-[13px] text-wechat-text-sec mb-2 block">手机号</label>
+          <div class="flex items-center bg-gray-100 rounded-lg px-4 py-3">
+            <span class="text-[15px] text-gray-500">+86</span>
+            <div class="w-px h-4 bg-gray-300 mx-3"></div>
+            <span class="text-[15px] text-wechat-text">138****5678</span>
+          </div>
+        </div>
+
+        <!-- 验证码输入 -->
+        <div>
+          <label class="text-[13px] text-wechat-text-sec mb-2 block">短信验证码</label>
+          <div id="codeRow" class="flex gap-3">
+            <input id="codeInput" type="text" maxlength="6" placeholder="请输入验证码" class="flex-1 bg-gray-100 rounded-lg px-4 py-3 text-[15px] outline-none border-2 border-transparent focus:border-danger/30 transition-colors placeholder-gray-400"/>
+            <button id="sendCodeBtn" class="shrink-0 px-4 py-3 bg-gray-100 rounded-lg text-[14px] text-wechat-green font-medium active:bg-gray-200 transition-colors" onclick="sendCode()">
+              获取验证码
+            </button>
+          </div>
+          <p id="codeError" class="text-[12px] text-danger mt-2 hidden">验证码错误或已过期</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 确认注销按钮 -->
+    <button id="deleteBtn" class="w-full h-[48px] bg-gray-200 text-gray-400 text-[16px] font-semibold rounded-full transition-all cursor-not-allowed mb-4" disabled onclick="confirmDelete()">
+      确认注销账户
+    </button>
+
+    <p class="text-[12px] text-wechat-text-sec text-center mb-8 leading-relaxed">
+      点击"确认注销账户"即表示你已了解注销后的数据影响<br/>并同意进入7天冷静期
+    </p>
+  </div>
+
+  <!-- 最终确认弹窗 -->
+  <div id="confirmDialog" class="fixed inset-0 z-50 hidden flex items-center justify-center">
+    <div class="absolute inset-0 bg-black/50"></div>
+    <div class="bg-white rounded-2xl w-[300px] overflow-hidden shadow-2xl relative z-10">
+      <div class="pt-6 pb-4 px-6 text-center">
+        <div class="w-14 h-14 bg-red-50 rounded-full flex items-center justify-center mx-auto mb-3">
+          <span class="material-symbols-outlined text-danger text-[32px]" style="font-variation-settings: 'FILL' 1;">warning</span>
+        </div>
+        <h3 class="text-[18px] font-bold mb-2">确认注销？</h3>
+        <p class="text-[14px] text-gray-500 leading-relaxed">
+          注销后你的所有数据将在7天后被永久删除，且无法恢复。
+        </p>
+      </div>
+      <div class="flex border-t border-gray-200">
+        <button class="flex-1 py-3.5 text-[16px] text-wechat-green font-medium border-r border-gray-200 active:bg-gray-100" onclick="cancelDelete()">
+          我再想想
+        </button>
+        <button class="flex-1 py-3.5 text-[16px] text-danger font-medium active:bg-gray-100" onclick="executeDelete()">
+          确认注销
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 bg-black/70 text-white text-[14px] px-5 py-2.5 rounded-lg z-[60] transition-all opacity-0 pointer-events-none"></div>
+
+  <script>
+    const codeInput = document.getElementById('codeInput');
+    const deleteBtn = document.getElementById('deleteBtn');
+    let countdown = 0;
+
+    codeInput.addEventListener('input', () => {
+      const val = codeInput.value.replace(/\D/g, '');
+      codeInput.value = val;
+      if (val.length === 6) {
+        deleteBtn.disabled = false;
+        deleteBtn.classList.remove('bg-gray-200', 'text-gray-400', 'cursor-not-allowed');
+        deleteBtn.classList.add('bg-danger', 'text-white', 'hover:bg-red-600', 'active:bg-red-700');
+      } else {
+        deleteBtn.disabled = true;
+        deleteBtn.classList.add('bg-gray-200', 'text-gray-400', 'cursor-not-allowed');
+        deleteBtn.classList.remove('bg-danger', 'text-white', 'hover:bg-red-600', 'active:bg-red-700');
+      }
+      document.getElementById('codeError').classList.add('hidden');
+    });
+
+    function sendCode() {
+      const btn = document.getElementById('sendCodeBtn');
+      if (countdown > 0) return;
+      countdown = 60;
+      btn.textContent = `${countdown}s`;
+      btn.classList.add('text-gray-400');
+      btn.classList.remove('text-wechat-green');
+      const timer = setInterval(() => {
+        countdown--;
+        btn.textContent = countdown > 0 ? `${countdown}s` : '获取验证码';
+        if (countdown <= 0) {
+          clearInterval(timer);
+          btn.classList.remove('text-gray-400');
+          btn.classList.add('text-wechat-green');
+        }
+      }, 1000);
+      showToast('验证码已发送');
+    }
+
+    function confirmDelete() {
+      document.getElementById('confirmDialog').classList.remove('hidden');
+    }
+
+    function cancelDelete() {
+      document.getElementById('confirmDialog').classList.add('hidden');
+    }
+
+    function executeDelete() {
+      cancelDelete();
+      showToast('注销申请已提交，7天冷静期开始');
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg; t.classList.remove('opacity-0'); t.classList.add('opacity-100');
+      setTimeout(() => { t.classList.remove('opacity-100'); t.classList.add('opacity-0'); }, 2500);
+    }
+  </script>
+
+</body></html>

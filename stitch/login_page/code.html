@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>登录 - AI陪聊伴侣</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          "wechat-green": "#07C160",
+          "wechat-green-press": "#06AD56",
+          "wechat-green-light": "#E8F8EE",
+          "wechat-bg": "#EDEDED",
+          "wechat-text": "#191919",
+        },
+        fontFamily: {
+          "display": ["Plus Jakarta Sans", "Noto Sans SC", "sans-serif"]
+        },
+      },
+    },
+  }
+</script>
+<style>
+  body { min-height: max(884px, 100dvh); }
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-4px); }
+    40%, 80% { transform: translateX(4px); }
+  }
+  .shake { animation: shake 0.4s ease-in-out; }
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+  .btn-loading::after {
+    content: '';
+    width: 18px; height: 18px;
+    border: 2px solid transparent;
+    border-top-color: white;
+    border-radius: 50%;
+    animation: spin 0.6s linear infinite;
+    display: inline-block;
+    margin-left: 8px;
+    vertical-align: middle;
+  }
+</style>
+</head>
+<body class="font-display bg-white text-wechat-text flex flex-col min-h-screen">
+
+  <!-- 状态栏占位 -->
+  <div class="flex-none h-12"></div>
+
+  <!-- 主体内容 -->
+  <div class="flex-1 flex flex-col items-center px-8 pt-16">
+
+    <!-- Logo -->
+    <div class="mb-4">
+      <div class="w-20 h-20 bg-wechat-green rounded-[22px] flex items-center justify-center shadow-md">
+        <span class="material-symbols-outlined text-white text-[44px]" style="font-variation-settings: 'FILL' 1;">chat</span>
+      </div>
+    </div>
+
+    <!-- 品牌名 -->
+    <h1 class="text-[24px] font-bold text-wechat-text mb-1">AI陪聊伴侣</h1>
+    <p class="text-[14px] text-gray-400 mb-16">你的社交充电站</p>
+
+    <!-- 登录按钮组 -->
+    <div class="w-full max-w-[340px] space-y-3">
+
+      <!-- 手机号登录 -->
+      <button id="phoneLoginBtn" class="w-full h-[48px] bg-wechat-green hover:bg-wechat-green-press active:bg-wechat-green-press text-white text-[16px] font-semibold rounded-full transition-all flex items-center justify-center gap-2 shadow-sm">
+        <span class="text-lg">📱</span>
+        <span>手机号一键登录</span>
+      </button>
+
+      <!-- 微信登录 -->
+      <button id="wechatLoginBtn" class="w-full h-[48px] bg-[#07C160] hover:bg-[#06AD56] active:bg-[#06AD56] text-white text-[16px] font-semibold rounded-full transition-all flex items-center justify-center gap-2 shadow-sm border border-white/10">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="white">
+          <path d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 0 1 .213.665l-.39 1.48c-.019.07-.048.141-.048.213 0 .163.13.295.29.295a.326.326 0 0 0 .167-.054l1.903-1.114a.864.864 0 0 1 .717-.098 10.16 10.16 0 0 0 2.837.403c.276 0 .543-.027.811-.05-.857-2.578.157-4.972 1.932-6.446 1.703-1.415 3.882-1.98 5.853-1.838-.576-3.583-4.196-6.348-8.596-6.348zM5.785 5.991c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178A1.17 1.17 0 0 1 4.623 7.17c0-.651.52-1.18 1.162-1.18zm5.813 0c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178 1.17 1.17 0 0 1-1.162-1.178c0-.651.52-1.18 1.162-1.18zm5.34 2.867c-1.797-.052-3.746.512-5.28 1.786-1.72 1.428-2.687 3.72-1.78 6.22.942 2.453 3.666 4.229 6.884 4.229.826 0 1.622-.12 2.361-.336a.722.722 0 0 1 .598.082l1.584.926a.272.272 0 0 0 .14.045c.133 0 .241-.11.241-.245 0-.06-.024-.12-.04-.178l-.325-1.233a.49.49 0 0 1 .177-.554C23.163 18.566 24 16.91 24 15.078c0-3.337-3.036-6.168-7.062-6.22zm-2.18 2.728c.535 0 .969.44.969.983a.976.976 0 0 1-.969.983.976.976 0 0 1-.969-.983c0-.543.434-.983.97-.983zm4.36 0c.535 0 .969.44.969.983a.976.976 0 0 1-.969.983.976.976 0 0 1-.969-.983c0-.543.434-.983.969-.983z"/>
+        </svg>
+        <span>微信登录</span>
+      </button>
+
+      <!-- 分隔线 -->
+      <div class="flex items-center gap-3 py-3">
+        <div class="flex-1 h-px bg-gray-200"></div>
+        <span class="text-[12px] text-gray-400">或</span>
+        <div class="flex-1 h-px bg-gray-200"></div>
+      </div>
+
+      <!-- 游客入口 -->
+      <button id="guestBtn" class="w-full h-[44px] text-gray-500 text-[15px] font-medium transition-colors hover:text-wechat-green active:text-wechat-green-press">
+        先逛逛 →
+      </button>
+    </div>
+  </div>
+
+  <!-- 底部协议 -->
+  <div class="flex-none px-8 pb-10 pt-4">
+    <div class="flex items-start justify-center gap-2">
+      <button id="agreementCheckbox" class="mt-0.5 w-[18px] h-[18px] rounded-full border-2 border-gray-300 flex items-center justify-center shrink-0 transition-all" onclick="toggleAgreement()">
+        <span id="checkIcon" class="material-symbols-outlined text-white text-[14px] hidden" style="font-variation-settings: 'FILL' 1;">check</span>
+      </button>
+      <p class="text-[12px] text-gray-400 leading-relaxed">
+        我已阅读并同意
+        <a href="#" class="text-wechat-green">《用户协议》</a>
+        和
+        <a href="#" class="text-wechat-green">《隐私政策》</a>
+      </p>
+    </div>
+    <!-- 协议未勾选提示 -->
+    <p id="agreementTip" class="text-[12px] text-red-500 text-center mt-2 hidden">请先阅读并同意用户协议和隐私政策</p>
+  </div>
+
+  <!-- Toast 提示 -->
+  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 bg-black/70 text-white text-[14px] px-5 py-2.5 rounded-lg z-50 transition-all opacity-0 pointer-events-none">
+    请先勾选用户协议
+  </div>
+
+  <script>
+    let agreed = false;
+
+    function toggleAgreement() {
+      agreed = !agreed;
+      const cb = document.getElementById('agreementCheckbox');
+      const icon = document.getElementById('checkIcon');
+      const tip = document.getElementById('agreementTip');
+      if (agreed) {
+        cb.classList.remove('border-gray-300');
+        cb.classList.add('border-wechat-green', 'bg-wechat-green');
+        icon.classList.remove('hidden');
+        tip.classList.add('hidden');
+        cb.classList.remove('shake');
+      } else {
+        cb.classList.add('border-gray-300');
+        cb.classList.remove('border-wechat-green', 'bg-wechat-green');
+        icon.classList.add('hidden');
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0');
+      toast.classList.add('opacity-100');
+      setTimeout(() => {
+        toast.classList.remove('opacity-100');
+        toast.classList.add('opacity-0');
+      }, 2000);
+    }
+
+    function checkAgreement() {
+      if (!agreed) {
+        const cb = document.getElementById('agreementCheckbox');
+        const tip = document.getElementById('agreementTip');
+        cb.classList.add('shake', 'border-red-400');
+        tip.classList.remove('hidden');
+        showToast('请先勾选用户协议');
+        setTimeout(() => {
+          cb.classList.remove('shake', 'border-red-400');
+        }, 500);
+        return false;
+      }
+      return true;
+    }
+
+    document.getElementById('phoneLoginBtn').addEventListener('click', () => {
+      if (checkAgreement()) {
+        // 跳转手机号登录页
+        showToast('正在跳转手机号登录...');
+      }
+    });
+
+    document.getElementById('wechatLoginBtn').addEventListener('click', () => {
+      if (checkAgreement()) {
+        showToast('正在调起微信授权...');
+      }
+    });
+
+    document.getElementById('guestBtn').addEventListener('click', () => {
+      if (checkAgreement()) {
+        showToast('正在进入游客模式...');
+      }
+    });
+  </script>
+
+</body></html>

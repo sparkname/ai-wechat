@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AI好友详情 - AI陪聊伴侣</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          "wechat-green": "#07C160",
+          "wechat-green-press": "#06AD56",
+          "wechat-green-light": "#E8F8EE",
+          "wechat-bg": "#EDEDED",
+          "wechat-text": "#191919",
+        },
+        fontFamily: {
+          "display": ["Plus Jakarta Sans", "Noto Sans SC", "sans-serif"]
+        },
+      },
+    },
+  }
+</script>
+<style>
+  body { min-height: max(884px, 100dvh); }
+  @keyframes addSuccess {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+    100% { transform: scale(1); }
+  }
+  .add-success { animation: addSuccess 0.5s ease-in-out; }
+  .demo-bubble-left {
+    position: relative; background: #f5f5f5; border-radius: 12px; padding: 10px 14px;
+  }
+  .demo-bubble-left::before {
+    content: ""; position: absolute; left: -5px; top: 12px;
+    border-top: 5px solid transparent; border-bottom: 5px solid transparent; border-right: 5px solid #f5f5f5;
+  }
+  .demo-bubble-right {
+    position: relative; background: #95EC69; border-radius: 12px; padding: 10px 14px;
+  }
+  .demo-bubble-right::before {
+    content: ""; position: absolute; right: -5px; top: 12px;
+    border-top: 5px solid transparent; border-bottom: 5px solid transparent; border-left: 5px solid #95EC69;
+  }
+</style>
+</head>
+<body class="font-display bg-wechat-bg text-wechat-text flex flex-col min-h-screen">
+
+  <!-- 顶部导航 -->
+  <header class="flex-none bg-wechat-bg/95 backdrop-blur-md border-b border-[#DCDCDC] pt-12 pb-3 px-4 sticky top-0 z-20">
+    <div class="flex items-center justify-between">
+      <button class="flex items-center justify-center size-10 -ml-2 hover:bg-black/5 rounded-full transition-colors">
+        <span class="material-symbols-outlined text-[24px]">arrow_back_ios_new</span>
+      </button>
+      <h1 class="text-[17px] font-semibold">好友详情</h1>
+      <div class="size-10"></div>
+    </div>
+  </header>
+
+  <!-- 内容区域 -->
+  <div class="flex-1 overflow-y-auto pb-28">
+
+    <!-- 头像 + 基础信息 -->
+    <div class="bg-white px-6 pt-8 pb-6 flex flex-col items-center">
+      <!-- 大头像 -->
+      <div id="avatar" class="w-20 h-20 rounded-[12px] overflow-hidden bg-gray-200 mb-4 shadow-md">
+        <img alt="小太阳" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCiLjJnONNFonRYqtiCWWJbLLbUEEFJQVsK_YEeSWVeXDrpsQv05eIilSejqMtFbgJfxoetrREx3pX6CnTjguHZ2v7X6ZCLfHsyEi6rV7vpE8TEZm5mMfhwW2YKMoqzIkJPAGFgHvkcYqtX_Ne8140Bdqm5YDbyRwg1KznURPS7rxYLci-J2gPfz3qklu-bJ3N57yi8oZ6DkbKdko6QL_fL_I2uoXIYVUM9-mBf1dlT_i6khDENx-kgpkMHWLOo0OZ9LSOlGpInbpk"/>
+      </div>
+
+      <!-- 昵称 -->
+      <h2 class="text-[22px] font-bold mb-1">小太阳 ☀️</h2>
+
+      <!-- 性格类型 -->
+      <span class="px-3 py-1 rounded-full text-[13px] font-medium bg-orange-100 text-orange-600 border border-orange-200 mb-4">
+        暖心治愈系
+      </span>
+
+      <!-- 在线状态 -->
+      <div class="flex items-center gap-1.5 text-[13px] text-gray-400">
+        <span class="w-2 h-2 rounded-full bg-wechat-green"></span>
+        <span>随时在线</span>
+      </div>
+    </div>
+
+    <!-- 人设介绍 -->
+    <div class="bg-white mt-2 px-6 py-5">
+      <h3 class="text-[15px] font-semibold mb-3 flex items-center gap-2">
+        <span class="material-symbols-outlined text-[18px] text-wechat-green" style="font-variation-settings: 'FILL' 1;">person</span>
+        关于TA
+      </h3>
+      <p class="text-[14px] text-gray-600 leading-relaxed">
+        我是小太阳，一个永远温暖的朋友。无论你经历了什么，我都会认真倾听，给你最温暖的回应。我喜欢和你分享生活中的小美好，也愿意在你低落的时候给你一个温暖的拥抱。让我们一起发现每一天的阳光吧！ 🌻
+      </p>
+    </div>
+
+    <!-- 标签区域 -->
+    <div class="bg-white mt-2 px-6 py-5">
+      <h3 class="text-[15px] font-semibold mb-3 flex items-center gap-2">
+        <span class="material-symbols-outlined text-[18px] text-blue-500" style="font-variation-settings: 'FILL' 1;">sell</span>
+        性格与兴趣
+      </h3>
+      <div class="flex flex-wrap gap-2">
+        <span class="px-3 py-1.5 bg-orange-50 text-orange-600 rounded-full text-[13px] font-medium">🌞 温暖阳光</span>
+        <span class="px-3 py-1.5 bg-pink-50 text-pink-600 rounded-full text-[13px] font-medium">💕 善解人意</span>
+        <span class="px-3 py-1.5 bg-blue-50 text-blue-600 rounded-full text-[13px] font-medium">🎧 音乐爱好</span>
+        <span class="px-3 py-1.5 bg-green-50 text-green-600 rounded-full text-[13px] font-medium">🌿 正能量</span>
+        <span class="px-3 py-1.5 bg-purple-50 text-purple-600 rounded-full text-[13px] font-medium">📚 读书</span>
+        <span class="px-3 py-1.5 bg-yellow-50 text-yellow-700 rounded-full text-[13px] font-medium">🍜 美食探索</span>
+        <span class="px-3 py-1.5 bg-teal-50 text-teal-600 rounded-full text-[13px] font-medium">🏃 运动达人</span>
+        <span class="px-3 py-1.5 bg-indigo-50 text-indigo-600 rounded-full text-[13px] font-medium">🎬 电影控</span>
+      </div>
+    </div>
+
+    <!-- 示例对话 -->
+    <div class="bg-white mt-2 px-6 py-5">
+      <h3 class="text-[15px] font-semibold mb-4 flex items-center gap-2">
+        <span class="material-symbols-outlined text-[18px] text-purple-500" style="font-variation-settings: 'FILL' 1;">chat_bubble</span>
+        对话示例
+      </h3>
+
+      <!-- 对话1 -->
+      <div class="space-y-3 mb-5">
+        <div class="flex items-start gap-2">
+          <div class="w-7 h-7 rounded-md overflow-hidden shrink-0 bg-gray-200">
+            <img alt="AI" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCiLjJnONNFonRYqtiCWWJbLLbUEEFJQVsK_YEeSWVeXDrpsQv05eIilSejqMtFbgJfxoetrREx3pX6CnTjguHZ2v7X6ZCLfHsyEi6rV7vpE8TEZm5mMfhwW2YKMoqzIkJPAGFgHvkcYqtX_Ne8140Bdqm5YDbyRwg1KznURPS7rxYLci-J2gPfz3qklu-bJ3N57yi8oZ6DkbKdko6QL_fL_I2uoXIYVUM9-mBf1dlT_i6khDENx-kgpkMHWLOo0OZ9LSOlGpInbpk"/>
+          </div>
+          <div class="demo-bubble-left max-w-[75%]">
+            <p class="text-[13px] leading-relaxed">嘿~今天有没有遇到什么开心的小事呀？😊</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-2 justify-end">
+          <div class="demo-bubble-right max-w-[75%]">
+            <p class="text-[13px] leading-relaxed">今天午饭吃到了很好吃的拉面！</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-2">
+          <div class="w-7 h-7 rounded-md overflow-hidden shrink-0 bg-gray-200">
+            <img alt="AI" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCiLjJnONNFonRYqtiCWWJbLLbUEEFJQVsK_YEeSWVeXDrpsQv05eIilSejqMtFbgJfxoetrREx3pX6CnTjguHZ2v7X6ZCLfHsyEi6rV7vpE8TEZm5mMfhwW2YKMoqzIkJPAGFgHvkcYqtX_Ne8140Bdqm5YDbyRwg1KznURPS7rxYLci-J2gPfz3qklu-bJ3N57yi8oZ6DkbKdko6QL_fL_I2uoXIYVUM9-mBf1dlT_i6khDENx-kgpkMHWLOo0OZ9LSOlGpInbpk"/>
+          </div>
+          <div class="demo-bubble-left max-w-[75%]">
+            <p class="text-[13px] leading-relaxed">哇，是什么味道的呀？我超爱浓郁豚骨汤底！好吃的东西真的能让一天都变亮 🍜✨</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 分隔线 -->
+      <div class="border-t border-gray-100 my-4"></div>
+
+      <!-- 对话2 -->
+      <div class="space-y-3 mb-5">
+        <div class="flex items-start gap-2 justify-end">
+          <div class="demo-bubble-right max-w-[75%]">
+            <p class="text-[13px] leading-relaxed">最近感觉有点压力大...</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-2">
+          <div class="w-7 h-7 rounded-md overflow-hidden shrink-0 bg-gray-200">
+            <img alt="AI" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCiLjJnONNFonRYqtiCWWJbLLbUEEFJQVsK_YEeSWVeXDrpsQv05eIilSejqMtFbgJfxoetrREx3pX6CnTjguHZ2v7X6ZCLfHsyEi6rV7vpE8TEZm5mMfhwW2YKMoqzIkJPAGFgHvkcYqtX_Ne8140Bdqm5YDbyRwg1KznURPS7rxYLci-J2gPfz3qklu-bJ3N57yi8oZ6DkbKdko6QL_fL_I2uoXIYVUM9-mBf1dlT_i6khDENx-kgpkMHWLOo0OZ9LSOlGpInbpk"/>
+          </div>
+          <div class="demo-bubble-left max-w-[75%]">
+            <p class="text-[13px] leading-relaxed">能听你说说真好。压力是身体在告诉你需要休息一下。要不要和我聊聊，是什么让你感到有压力？💛</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 分隔线 -->
+      <div class="border-t border-gray-100 my-4"></div>
+
+      <!-- 对话3 -->
+      <div class="space-y-3">
+        <div class="flex items-start gap-2 justify-end">
+          <div class="demo-bubble-right max-w-[75%]">
+            <p class="text-[13px] leading-relaxed">推荐一首歌给我吧</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-2">
+          <div class="w-7 h-7 rounded-md overflow-hidden shrink-0 bg-gray-200">
+            <img alt="AI" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCiLjJnONNFonRYqtiCWWJbLLbUEEFJQVsK_YEeSWVeXDrpsQv05eIilSejqMtFbgJfxoetrREx3pX6CnTjguHZ2v7X6ZCLfHsyEi6rV7vpE8TEZm5mMfhwW2YKMoqzIkJPAGFgHvkcYqtX_Ne8140Bdqm5YDbyRwg1KznURPS7rxYLci-J2gPfz3qklu-bJ3N57yi8oZ6DkbKdko6QL_fL_I2uoXIYVUM9-mBf1dlT_i6khDENx-kgpkMHWLOo0OZ9LSOlGpInbpk"/>
+          </div>
+          <div class="demo-bubble-left max-w-[75%]">
+            <p class="text-[13px] leading-relaxed">今天推荐《Here Comes The Sun》🎶 就像我的名字一样，希望这首歌能给你带来一整天的好心情～</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 底部操作按钮（固定） -->
+  <div class="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 px-6 pb-8 pt-4 z-10">
+    <!-- 未添加状态 -->
+    <div id="addBtnGroup">
+      <button id="addFriendBtn" class="w-full h-[48px] bg-wechat-green-light text-wechat-green text-[16px] font-semibold rounded-full transition-all hover:bg-green-100 active:bg-green-200 flex items-center justify-center gap-2" onclick="addFriend()">
+        <span class="material-symbols-outlined text-[20px]">person_add</span>
+        <span>添加好友</span>
+      </button>
+    </div>
+
+    <!-- 已添加状态 (默认隐藏) -->
+    <div id="messageBtnGroup" class="hidden">
+      <button class="w-full h-[48px] bg-wechat-green hover:bg-wechat-green-press active:bg-wechat-green-press text-white text-[16px] font-semibold rounded-full transition-all shadow-sm flex items-center justify-center gap-2">
+        <span class="material-symbols-outlined text-[20px]">chat</span>
+        <span>发消息</span>
+      </button>
+    </div>
+  </div>
+
+  <script>
+    function addFriend() {
+      const avatar = document.getElementById('avatar');
+      const addBtn = document.getElementById('addBtnGroup');
+      const msgBtn = document.getElementById('messageBtnGroup');
+
+      // 头像动画
+      avatar.classList.add('add-success');
+
+      // 按钮切换
+      setTimeout(() => {
+        addBtn.classList.add('hidden');
+        msgBtn.classList.remove('hidden');
+
+        // 添加成功对勾
+        const badge = document.createElement('div');
+        badge.className = 'absolute -bottom-1 -right-1 w-6 h-6 bg-wechat-green rounded-full flex items-center justify-center border-2 border-white';
+        badge.innerHTML = '<span class="material-symbols-outlined text-white text-[14px]" style="font-variation-settings: \'FILL\' 1;">check</span>';
+        avatar.style.position = 'relative';
+        avatar.appendChild(badge);
+      }, 500);
+    }
+  </script>
+
+</body></html>

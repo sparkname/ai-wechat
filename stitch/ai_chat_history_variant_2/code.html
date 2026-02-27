@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>WeChat-Style Message List Final</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              "wechat-green": "#07C160",
+              "wechat-bg": "#FFFFFF",
+              "wechat-grey": "#EDEDED",
+              "wechat-search": "#F7F7F7",
+              "wechat-text-primary": "#191919",
+              "wechat-text-secondary": "#B2B2B2",
+              "wechat-pinned": "#F7F7F7",
+              "wechat-border": "#E5E5E5",
+            },
+            fontFamily: {
+              "display": ["Plus Jakarta Sans", "sans-serif"]
+            },
+            borderRadius: {
+              "avatar": "6px",
+            }
+          },
+        },
+      }
+    </script>
+<style>
+      .no-scrollbar::-webkit-scrollbar {
+          display: none;
+      }
+      .no-scrollbar {
+          -ms-overflow-style: none;
+          scrollbar-width: none;
+      }
+      body {
+        min-height: max(884px, 100dvh);
+      }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-wechat-bg font-display flex flex-col overflow-hidden text-wechat-text-primary antialiased">
+<div class="sticky top-0 z-20 bg-wechat-grey border-b border-wechat-border/50 pt-12 pb-2 px-4">
+<div class="flex items-center justify-between mb-3 px-1">
+<h1 class="text-[17px] font-semibold tracking-wide text-black ml-1">Messages</h1>
+<button class="flex items-center justify-center w-8 h-8 rounded-full text-black hover:bg-black/5 transition-colors">
+<span class="material-symbols-outlined text-2xl font-light">add_circle</span>
+</button>
+</div>
+<div class="relative group mx-0.5">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-gray-400 text-[20px]">search</span>
+</div>
+<input class="block w-full pl-10 pr-3 py-2 border-none rounded-[6px] bg-white text-black placeholder-gray-400 focus:outline-none text-[15px]" placeholder="Search" type="text"/>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto no-scrollbar pb-24 bg-white">
+<div class="relative group cursor-pointer bg-wechat-pinned border-b border-wechat-border/50">
+<div class="relative flex items-center gap-3 p-3 pl-4">
+<div class="relative shrink-0">
+<div class="w-12 h-12 rounded-avatar bg-cover bg-center" data-alt="Portrait of a friendly woman smiling" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCiLjJnONNFonRYqtiCWWJbLLbUEEFJQVsK_YEeSWVeXDrpsQv05eIilSejqMtFbgJfxoetrREx3pX6CnTjguHZ2v7X6ZCLfHsyEi6rV7vpE8TEZm5mMfhwW2YKMoqzIkJPAGFgHvkcYqtX_Ne8140Bdqm5YDbyRwg1KznURPS7rxYLci-J2gPfz3qklu-bJ3N57yi8oZ6DkbKdko6QL_fL_I2uoXIYVUM9-mBf1dlT_i6khDENx-kgpkMHWLOo0OZ9LSOlGpInbpk')"></div>
+</div>
+<div class="flex-1 min-w-0 pr-6">
+<div class="flex justify-between items-baseline mb-0.5">
+<h3 class="text-[16px] font-medium text-black truncate">Little Sunshine ☀️</h3>
+<span class="text-[11px] text-wechat-text-secondary font-normal">Just now</span>
+</div>
+<p class="text-[13px] text-wechat-text-secondary line-clamp-1">Sending you some warm vibes! ✨ How are you feeling today?</p>
+</div>
+<span class="absolute right-2 bottom-2 material-symbols-outlined text-gray-400/50 text-[14px] -rotate-45">keep</span>
+</div>
+</div>
+<div class="relative group cursor-pointer bg-wechat-pinned border-b border-wechat-border/50">
+<div class="relative flex items-center gap-3 p-3 pl-4">
+<div class="relative shrink-0">
+<div class="w-12 h-12 rounded-avatar bg-cover bg-center" data-alt="Portrait of a young man with glasses" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBw-nDOtNP7gzxCG6rvNGo8kKcCKAcIqq4RNtBywpfMKlKudGl6CxkN2Ftg0iveIeozzGTbyXPAjX0T_stSPYrLbzPMebspbZqLCuoGRzX7YGi-VyvP8BLyCtwOIMG43ee8pkcCHwkGWeKHvcTpnV9wmVpCWaMysfkCvl8YKgQbZ0gYpFo2l-0Cky31ddwYrs-cGc9ia7hK2HXQa9EKQToHxlGimWFdXJBf3bw_8kbUgqVys96uxIx6BCIYmNK55E5t5X_4TXzBE-Q')"></div>
+</div>
+<div class="flex-1 min-w-0 pr-6">
+<div class="flex justify-between items-baseline mb-0.5">
+<h3 class="text-[16px] font-medium text-black truncate">Work Bestie</h3>
+<span class="text-[11px] text-wechat-text-secondary font-normal">2m ago</span>
+</div>
+<p class="text-[13px] text-wechat-text-secondary line-clamp-1">Did you see the latest update? We need to talk asap.</p>
+</div>
+<span class="absolute right-2 bottom-2 material-symbols-outlined text-gray-400/50 text-[14px] -rotate-45">keep</span>
+</div>
+</div>
+<div class="flex items-center gap-3 p-3 pl-4 border-b border-wechat-border/50 hover:bg-gray-50 active:bg-gray-100 transition-colors cursor-pointer">
+<div class="relative shrink-0">
+<div class="w-12 h-12 rounded-avatar bg-cover bg-center" data-alt="Portrait of a woman looking serious" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC2sEDbKMmiH1Ngp2jn3GsjnyQ8x7tc07vmvyBeQl5XuQed6Om1yW6LCk_UCWDg1YMzYhxnDsacuwAXOXeUT7SnYMYtNesqflfb1PBshPBZHefHMm2Zv8ZshK4olKJJszrL__j43vR5VkV7bgSoiF4-Sn8YU70T--FeoBzld89hmN9heBZQ1_o8t-vJ-fT3MEkVEIjcp45k2xDUciwIreuOWA9jHXv0OZmmErUkfeA16TfKWVCFtpsoJETbA_EGShK-CrT_2hrzdi4')"></div>
+<div class="absolute -top-1.5 -right-1.5 w-4 h-4 bg-red-500 rounded-full flex items-center justify-center">
+<span class="text-[10px] text-white font-medium">2</span>
+</div>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-baseline mb-0.5">
+<h3 class="text-[16px] font-medium text-black truncate">Sarah Design</h3>
+<span class="text-[11px] text-wechat-text-secondary font-normal">11:30</span>
+</div>
+<p class="text-[13px] text-wechat-text-secondary line-clamp-1">The new prototypes are ready for review.</p>
+</div>
+</div>
+<div class="flex items-center gap-3 p-3 pl-4 border-b border-wechat-border/50 hover:bg-gray-50 active:bg-gray-100 transition-colors cursor-pointer">
+<div class="relative shrink-0">
+<div class="w-12 h-12 rounded-avatar bg-purple-100 flex items-center justify-center text-purple-600 font-bold text-xl">
+                J
+            </div>
+<div class="absolute -top-1.5 -right-1.5 w-2.5 h-2.5 bg-red-500 rounded-full border border-white"></div>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-baseline mb-0.5">
+<h3 class="text-[16px] font-medium text-black truncate">James from Gym</h3>
+<span class="text-[11px] text-wechat-text-secondary font-normal">09:15</span>
+</div>
+<p class="text-[13px] text-wechat-text-secondary line-clamp-1">Leg day tomorrow? Don't skip it this time! 💪</p>
+</div>
+</div>
+<div class="flex items-center gap-3 p-3 pl-4 border-b border-wechat-border/50 hover:bg-gray-50 active:bg-gray-100 transition-colors cursor-pointer">
+<div class="relative shrink-0">
+<div class="w-12 h-12 rounded-avatar bg-cover bg-center" data-alt="Portrait of a man looking thoughtful" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC0cGj91eiYj3svllSnYLt7npsDKOK6JnwrYuNTuR-e5rQubMQby0R8mWF53cQXCci5-bu0hrwyBmoJ_nYc2ZY8YHrqN9OCt-HZe-8tRxxItS0MuYwltJTaxwn6Vuwf1lH0sl9bPg3kKnzCZgZsw25TRw-6I__9nR1d-sD-0JKKvA-HJS8Mz1tl4mVwPwM6XztrTgF5ViRZ0CJi80Rhx-RpGAoqO2zMBdycHqSKiygGw-q1QVyX1Y-_jVr9O7IpKKycpBSExeLUJ5k')"></div>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-baseline mb-0.5">
+<h3 class="text-[16px] font-medium text-black truncate">Marcus</h3>
+<span class="text-[11px] text-wechat-text-secondary font-normal">Yesterday</span>
+</div>
+<p class="text-[13px] text-wechat-text-secondary line-clamp-1">Sounds good, let's catch up later.</p>
+</div>
+</div>
+<div class="flex items-center gap-3 p-3 pl-4 border-b border-wechat-border/50 hover:bg-gray-50 active:bg-gray-100 transition-colors cursor-pointer">
+<div class="relative shrink-0">
+<div class="w-12 h-12 rounded-avatar bg-orange-100 flex items-center justify-center text-orange-500">
+<span class="material-symbols-outlined text-2xl">groups</span>
+</div>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-baseline mb-0.5">
+<h3 class="text-[16px] font-medium text-black truncate">Product Team</h3>
+<span class="text-[11px] text-wechat-text-secondary font-normal">Yesterday</span>
+</div>
+<p class="text-[13px] text-wechat-text-secondary line-clamp-1">Alice: I've updated the roadmap doc.</p>
+</div>
+</div>
+<div class="h-10"></div>
+</div>
+<div class="sticky bottom-0 w-full bg-[#F7F7F7] border-t border-gray-300 pb-6 pt-1.5 px-2 z-30">
+<div class="flex justify-between items-end">
+<a class="flex flex-col items-center gap-0.5 group flex-1" href="#">
+<div class="relative flex items-center justify-center">
+<span class="material-symbols-outlined text-[26px] text-wechat-green" style="font-variation-settings: 'FILL' 1, 'wght' 400;">chat_bubble</span>
+<span class="absolute -top-0.5 -right-1 w-2 h-2 bg-red-500 rounded-full"></span>
+</div>
+<span class="text-[10px] text-wechat-green">Chats</span>
+</a>
+<a class="flex flex-col items-center gap-0.5 group flex-1" href="#">
+<div class="flex items-center justify-center">
+<span class="material-symbols-outlined text-[26px] text-black/90">contacts</span>
+</div>
+<span class="text-[10px] text-black/90">Contacts</span>
+</a>
+<a class="flex flex-col items-center gap-0.5 group flex-1" href="#">
+<div class="flex items-center justify-center relative">
+<span class="material-symbols-outlined text-[26px] text-black/90">explore</span>
+<span class="absolute -top-0.5 -right-1 w-2 h-2 bg-red-500 rounded-full"></span>
+</div>
+<span class="text-[10px] text-black/90">Discover</span>
+</a>
+<a class="flex flex-col items-center gap-0.5 group flex-1" href="#">
+<div class="flex items-center justify-center">
+<span class="material-symbols-outlined text-[26px] text-black/90">person</span>
+</div>
+<span class="text-[10px] text-black/90">Me</span>
+</a>
+</div>
+</div>
+
+</body></html>

@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>设置 - AI陪聊伴侣</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          "wechat-green": "#07C160",
+          "wechat-green-press": "#06AD56",
+          "wechat-bg": "#EDEDED",
+          "wechat-text": "#191919",
+          "wechat-text-sec": "#7f7f7f",
+        },
+        fontFamily: {
+          "display": ["Plus Jakarta Sans", "Noto Sans SC", "sans-serif"]
+        },
+      },
+    },
+  }
+</script>
+<style>
+  body { min-height: max(884px, 100dvh); }
+  .border-b-hairline { border-bottom-width: 0.5px; border-color: rgba(0,0,0,0.1); }
+  .setting-row {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 16px; cursor: pointer; transition: background-color 0.15s;
+  }
+  .setting-row:active { background-color: #f5f5f5; }
+</style>
+</head>
+<body class="font-display bg-wechat-bg text-wechat-text flex flex-col min-h-screen">
+
+  <!-- 顶部导航 -->
+  <header class="flex-none bg-wechat-bg/95 backdrop-blur-md border-b border-[#DCDCDC] pt-12 pb-3 px-4 sticky top-0 z-20">
+    <div class="flex items-center justify-between">
+      <button class="flex items-center justify-center size-10 -ml-2 hover:bg-black/5 rounded-full transition-colors">
+        <span class="material-symbols-outlined text-[24px]">arrow_back_ios_new</span>
+      </button>
+      <h1 class="text-[17px] font-semibold">设置</h1>
+      <div class="size-10"></div>
+    </div>
+  </header>
+
+  <div class="flex-1 overflow-y-auto pb-20">
+
+    <!-- 账户与安全 -->
+    <div class="bg-white mt-2">
+      <div class="setting-row border-b-hairline">
+        <div class="flex items-center gap-3">
+          <span class="material-symbols-outlined text-blue-500 text-[22px]" style="font-variation-settings: 'FILL' 1;">shield</span>
+          <span class="text-[16px]">账户与安全</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="text-[13px] text-wechat-text-sec">已绑定手机</span>
+          <span class="material-symbols-outlined text-gray-400 text-[16px]">arrow_forward_ios</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 通知和深色模式 -->
+    <div class="bg-white mt-2">
+      <div class="setting-row border-b-hairline">
+        <div class="flex items-center gap-3">
+          <span class="material-symbols-outlined text-red-500 text-[22px]" style="font-variation-settings: 'FILL' 1;">notifications</span>
+          <span class="text-[16px]">消息通知</span>
+        </div>
+        <span class="material-symbols-outlined text-gray-400 text-[16px]">arrow_forward_ios</span>
+      </div>
+
+      <div class="setting-row border-b-hairline">
+        <div class="flex items-center gap-3">
+          <span class="material-symbols-outlined text-indigo-500 text-[22px]" style="font-variation-settings: 'FILL' 1;">dark_mode</span>
+          <span class="text-[16px]">深色模式</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span id="darkModeLabel" class="text-[13px] text-wechat-text-sec">跟随系统</span>
+          <span class="material-symbols-outlined text-gray-400 text-[16px]">arrow_forward_ios</span>
+        </div>
+      </div>
+
+      <div class="setting-row">
+        <div class="flex items-center gap-3">
+          <span class="material-symbols-outlined text-orange-500 text-[22px]" style="font-variation-settings: 'FILL' 1;">translate</span>
+          <span class="text-[16px]">语言</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="text-[13px] text-wechat-text-sec">简体中文</span>
+          <span class="material-symbols-outlined text-gray-400 text-[16px]">arrow_forward_ios</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 存储 -->
+    <div class="bg-white mt-2">
+      <div class="setting-row" onclick="clearCache()">
+        <div class="flex items-center gap-3">
+          <span class="material-symbols-outlined text-yellow-500 text-[22px]" style="font-variation-settings: 'FILL' 1;">cleaning_services</span>
+          <span class="text-[16px]">清除缓存</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span id="cacheSize" class="text-[13px] text-wechat-text-sec">128MB</span>
+          <span class="material-symbols-outlined text-gray-400 text-[16px]">arrow_forward_ios</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 通用 -->
+    <div class="bg-white mt-2">
+      <div class="setting-row border-b-hairline">
+        <div class="flex items-center gap-3">
+          <span class="material-symbols-outlined text-blue-600 text-[22px]" style="font-variation-settings: 'FILL' 1;">info</span>
+          <span class="text-[16px]">关于我们</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="text-[13px] text-wechat-text-sec">v1.0.0</span>
+          <span class="material-symbols-outlined text-gray-400 text-[16px]">arrow_forward_ios</span>
+        </div>
+      </div>
+
+      <div class="setting-row border-b-hairline">
+        <div class="flex items-center gap-3">
+          <span class="material-symbols-outlined text-gray-500 text-[22px]" style="font-variation-settings: 'FILL' 1;">description</span>
+          <span class="text-[16px]">用户协议</span>
+        </div>
+        <span class="material-symbols-outlined text-gray-400 text-[16px]">arrow_forward_ios</span>
+      </div>
+
+      <div class="setting-row">
+        <div class="flex items-center gap-3">
+          <span class="material-symbols-outlined text-gray-500 text-[22px]" style="font-variation-settings: 'FILL' 1;">privacy_tip</span>
+          <span class="text-[16px]">隐私政策</span>
+        </div>
+        <span class="material-symbols-outlined text-gray-400 text-[16px]">arrow_forward_ios</span>
+      </div>
+    </div>
+
+    <!-- 退出登录 -->
+    <div class="bg-white mt-2">
+      <button class="w-full py-4 text-center text-[16px] text-red-500 font-medium active:bg-gray-50 transition-colors" onclick="showLogoutDialog()">
+        退出登录
+      </button>
+    </div>
+
+  </div>
+
+  <!-- 清除缓存确认弹窗 -->
+  <div id="clearCacheDialog" class="fixed inset-0 z-50 hidden flex items-center justify-center">
+    <div class="absolute inset-0 bg-black/40" onclick="closeClearCacheDialog()"></div>
+    <div class="bg-white rounded-2xl w-[280px] overflow-hidden shadow-2xl relative z-10">
+      <div class="pt-6 pb-4 px-6 text-center">
+        <h3 class="text-[17px] font-semibold mb-2">清除缓存</h3>
+        <p class="text-[14px] text-gray-500">确定清除所有缓存数据？<br/>清除后将释放 128MB 存储空间</p>
+      </div>
+      <div class="flex border-t border-gray-200">
+        <button class="flex-1 py-3.5 text-[16px] text-gray-600 border-r border-gray-200 active:bg-gray-100" onclick="closeClearCacheDialog()">取消</button>
+        <button class="flex-1 py-3.5 text-[16px] text-red-500 font-medium active:bg-gray-100" onclick="confirmClearCache()">清除</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 退出登录确认弹窗 -->
+  <div id="logoutDialog" class="fixed inset-0 z-50 hidden flex items-center justify-center">
+    <div class="absolute inset-0 bg-black/40" onclick="closeLogoutDialog()"></div>
+    <div class="bg-white rounded-2xl w-[280px] overflow-hidden shadow-2xl relative z-10">
+      <div class="pt-6 pb-4 px-6 text-center">
+        <h3 class="text-[17px] font-semibold mb-2">退出登录</h3>
+        <p class="text-[14px] text-gray-500">确定要退出当前账号？</p>
+      </div>
+      <div class="flex border-t border-gray-200">
+        <button class="flex-1 py-3.5 text-[16px] text-gray-600 border-r border-gray-200 active:bg-gray-100" onclick="closeLogoutDialog()">取消</button>
+        <button class="flex-1 py-3.5 text-[16px] text-red-500 font-medium active:bg-gray-100" onclick="confirmLogout()">退出</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 深色模式选择弹窗 -->
+  <div id="darkModeSheet" class="fixed inset-0 z-50 hidden">
+    <div class="absolute inset-0 bg-black/40" onclick="closeDarkModeSheet()"></div>
+    <div class="absolute bottom-0 left-0 right-0 bg-white rounded-t-2xl overflow-hidden" id="darkModeContent">
+      <div class="py-3 text-center border-b border-gray-100">
+        <h3 class="text-[16px] font-semibold">深色模式</h3>
+      </div>
+      <div class="py-1">
+        <button class="w-full py-3.5 px-6 text-left text-[16px] flex items-center justify-between active:bg-gray-50" onclick="setDarkMode('跟随系统')">
+          <span>跟随系统</span>
+          <span class="material-symbols-outlined text-wechat-green text-[20px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+        </button>
+        <button class="w-full py-3.5 px-6 text-left text-[16px] flex items-center justify-between active:bg-gray-50" onclick="setDarkMode('浅色模式')">
+          <span>浅色模式</span>
+        </button>
+        <button class="w-full py-3.5 px-6 text-left text-[16px] flex items-center justify-between active:bg-gray-50" onclick="setDarkMode('深色模式')">
+          <span>深色模式</span>
+        </button>
+      </div>
+      <div class="h-2 bg-gray-100"></div>
+      <button class="w-full py-3.5 text-center text-[16px] text-gray-600 active:bg-gray-50" onclick="closeDarkModeSheet()">取消</button>
+      <div class="h-8"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 bg-black/70 text-white text-[14px] px-5 py-2.5 rounded-lg z-[60] transition-all opacity-0 pointer-events-none"></div>
+
+  <script>
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg; t.classList.remove('opacity-0'); t.classList.add('opacity-100');
+      setTimeout(() => { t.classList.remove('opacity-100'); t.classList.add('opacity-0'); }, 2000);
+    }
+
+    function clearCache() {
+      document.getElementById('clearCacheDialog').classList.remove('hidden');
+    }
+    function closeClearCacheDialog() {
+      document.getElementById('clearCacheDialog').classList.add('hidden');
+    }
+    function confirmClearCache() {
+      closeClearCacheDialog();
+      document.getElementById('cacheSize').textContent = '0MB';
+      showToast('缓存已清除 ✓');
+    }
+
+    function showLogoutDialog() {
+      document.getElementById('logoutDialog').classList.remove('hidden');
+    }
+    function closeLogoutDialog() {
+      document.getElementById('logoutDialog').classList.add('hidden');
+    }
+    function confirmLogout() {
+      closeLogoutDialog();
+      showToast('已退出登录');
+    }
+
+    function closeDarkModeSheet() {
+      document.getElementById('darkModeSheet').classList.add('hidden');
+    }
+    function setDarkMode(mode) {
+      document.getElementById('darkModeLabel').textContent = mode;
+      closeDarkModeSheet();
+      showToast(`已切换至${mode}`);
+    }
+  </script>
+
+</body></html>

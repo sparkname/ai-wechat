@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>引导页 - AI陪聊伴侣</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          "wechat-green": "#07C160",
+          "wechat-green-press": "#06AD56",
+          "wechat-green-light": "#E8F8EE",
+          "wechat-bg": "#EDEDED",
+          "wechat-text": "#191919",
+        },
+        fontFamily: {
+          "display": ["Plus Jakarta Sans", "Noto Sans SC", "sans-serif"]
+        },
+      },
+    },
+  }
+</script>
+<style>
+  body { min-height: max(884px, 100dvh); }
+  .slide-container {
+    transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+  @keyframes float-delay {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+  .float-anim { animation: float 3s ease-in-out infinite; }
+  .float-anim-delay { animation: float-delay 3s ease-in-out 0.5s infinite; }
+  .dot-active {
+    width: 24px;
+    background-color: #07C160;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+  }
+  .dot-inactive {
+    width: 8px;
+    background-color: #C4C4C4;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+  }
+</style>
+</head>
+<body class="font-display bg-white text-wechat-text overflow-hidden h-screen flex flex-col">
+
+  <!-- 顶部安全区 + 跳过按钮 -->
+  <div class="flex-none pt-12 px-4 flex justify-end h-[56px] relative z-10">
+    <button id="skipBtn" class="text-[14px] text-gray-400 hover:text-gray-600 transition-colors px-2 py-1">
+      跳过
+    </button>
+  </div>
+
+  <!-- 滑动区域 -->
+  <div class="flex-1 overflow-hidden relative">
+    <div id="slideContainer" class="slide-container flex h-full" style="width: 300%; transform: translateX(0);">
+
+      <!-- 第1屏 -->
+      <div class="w-1/3 flex flex-col items-center justify-center px-10">
+        <div class="relative mb-10">
+          <div class="w-56 h-56 bg-wechat-green-light rounded-full flex items-center justify-center float-anim">
+            <span class="material-symbols-outlined text-wechat-green text-[80px]" style="font-variation-settings: 'FILL' 1;">forum</span>
+          </div>
+          <div class="absolute -bottom-2 -right-4 w-16 h-16 bg-orange-50 rounded-full flex items-center justify-center float-anim-delay">
+            <span class="text-3xl">💬</span>
+          </div>
+          <div class="absolute -top-2 -left-4 w-12 h-12 bg-blue-50 rounded-full flex items-center justify-center float-anim-delay">
+            <span class="text-2xl">✨</span>
+          </div>
+        </div>
+        <h2 class="text-[22px] font-bold text-center mb-3 leading-tight">
+          在这里，每句话都有人认真在听
+        </h2>
+        <p class="text-[15px] text-gray-500 text-center leading-relaxed max-w-[280px]">
+          不用担心冷场，AI好友永远接得上话
+        </p>
+      </div>
+
+      <!-- 第2屏 -->
+      <div class="w-1/3 flex flex-col items-center justify-center px-10">
+        <div class="relative mb-10">
+          <div class="w-56 h-56 bg-purple-50 rounded-full flex items-center justify-center float-anim">
+            <span class="material-symbols-outlined text-purple-400 text-[80px]" style="font-variation-settings: 'FILL' 1;">favorite</span>
+          </div>
+          <div class="absolute -bottom-2 -right-4 w-16 h-16 bg-pink-50 rounded-full flex items-center justify-center float-anim-delay">
+            <span class="text-3xl">🌙</span>
+          </div>
+          <div class="absolute -top-2 -left-4 w-12 h-12 bg-yellow-50 rounded-full flex items-center justify-center float-anim-delay">
+            <span class="text-2xl">☀️</span>
+          </div>
+        </div>
+        <h2 class="text-[22px] font-bold text-center mb-3 leading-tight">
+          他们懂你的每一种情绪，随时都在
+        </h2>
+        <p class="text-[15px] text-gray-500 text-center leading-relaxed max-w-[280px]">
+          无论深夜还是清晨，温暖的回复秒到
+        </p>
+      </div>
+
+      <!-- 第3屏 -->
+      <div class="w-1/3 flex flex-col items-center justify-center px-10">
+        <div class="relative mb-10">
+          <div class="w-56 h-56 bg-green-50 rounded-full flex items-center justify-center float-anim">
+            <span class="material-symbols-outlined text-wechat-green text-[80px]" style="font-variation-settings: 'FILL' 1;">rocket_launch</span>
+          </div>
+          <div class="absolute -bottom-2 -right-4 w-16 h-16 bg-emerald-50 rounded-full flex items-center justify-center float-anim-delay">
+            <span class="text-3xl">🎉</span>
+          </div>
+          <div class="absolute -top-2 -left-4 w-12 h-12 bg-teal-50 rounded-full flex items-center justify-center float-anim-delay">
+            <span class="text-2xl">🤝</span>
+          </div>
+        </div>
+        <h2 class="text-[22px] font-bold text-center mb-3 leading-tight">
+          零压力社交，从此刻开始
+        </h2>
+        <p class="text-[15px] text-gray-500 text-center leading-relaxed max-w-[280px] mb-10">
+          你的专属AI好友，永远为你保留温暖
+        </p>
+        <button id="startBtn" class="w-full max-w-[300px] h-[48px] bg-wechat-green hover:bg-wechat-green-press active:bg-wechat-green-press text-white text-[16px] font-semibold rounded-full transition-colors shadow-lg shadow-wechat-green/30">
+          立即体验 →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 底部指示器 -->
+  <div class="flex-none pb-12 pt-6 flex items-center justify-center gap-2">
+    <div id="dot0" class="h-[8px] dot-active"></div>
+    <div id="dot1" class="h-[8px] dot-inactive"></div>
+    <div id="dot2" class="h-[8px] dot-inactive"></div>
+  </div>
+
+  <script>
+    let current = 0;
+    const total = 3;
+    const container = document.getElementById('slideContainer');
+    const skipBtn = document.getElementById('skipBtn');
+    const dots = [document.getElementById('dot0'), document.getElementById('dot1'), document.getElementById('dot2')];
+
+    function goTo(index) {
+      current = index;
+      container.style.transform = `translateX(-${index * 33.333}%)`;
+      dots.forEach((d, i) => {
+        d.className = i === index ? 'h-[8px] dot-active' : 'h-[8px] dot-inactive';
+      });
+      // 第3屏隐藏跳过
+      skipBtn.style.opacity = index === 2 ? '0' : '1';
+      skipBtn.style.pointerEvents = index === 2 ? 'none' : 'auto';
+    }
+
+    // 触摸滑动
+    let startX = 0;
+    let startY = 0;
+    let isDragging = false;
+
+    container.addEventListener('touchstart', (e) => {
+      startX = e.touches[0].clientX;
+      startY = e.touches[0].clientY;
+      isDragging = true;
+    });
+
+    container.addEventListener('touchend', (e) => {
+      if (!isDragging) return;
+      const diffX = e.changedTouches[0].clientX - startX;
+      const diffY = e.changedTouches[0].clientY - startY;
+      if (Math.abs(diffX) > Math.abs(diffY) && Math.abs(diffX) > 50) {
+        if (diffX < 0 && current < total - 1) goTo(current + 1);
+        else if (diffX > 0 && current > 0) goTo(current - 1);
+      }
+      isDragging = false;
+    });
+
+    // 鼠标滑动 (桌面端)
+    container.addEventListener('mousedown', (e) => {
+      startX = e.clientX;
+      isDragging = true;
+    });
+    container.addEventListener('mouseup', (e) => {
+      if (!isDragging) return;
+      const diff = e.clientX - startX;
+      if (Math.abs(diff) > 50) {
+        if (diff < 0 && current < total - 1) goTo(current + 1);
+        else if (diff > 0 && current > 0) goTo(current - 1);
+      }
+      isDragging = false;
+    });
+
+    // 点击指示器
+    dots.forEach((dot, i) => dot.addEventListener('click', () => goTo(i)));
+
+    skipBtn.addEventListener('click', () => goTo(2));
+  </script>
+
+</body></html>

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Chat with Little Sunshine</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "wechat-bg": "#EDEDED",
+                        "wechat-green": "#95EC69",
+                        "wechat-bar": "#F7F7F7",
+                        "wechat-bubble-light": "#FFFFFF",
+                        "text-dark": "#191919",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "1rem"},
+                    boxShadow: {
+                        'subtle': '0 1px 2px rgba(0,0,0,0.05)',
+                    }
+                },
+            },
+        }
+    </script>
+<style>::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(0, 0, 0, 0.1);
+            border-radius: 4px;
+        }.typing-dot {
+            animation: typing 1.4s infinite ease-in-out both;
+        }
+        .typing-dot:nth-child(1) { animation-delay: -0.32s; }
+        .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+        @keyframes typing {
+            0%, 80%, 100% { transform: scale(0); }
+            40% { transform: scale(1); }
+        }.bubble-left::before {
+            content: "";
+            position: absolute;
+            left: -6px;
+            top: 14px;
+            width: 0;
+            height: 0;
+            border-top: 6px solid transparent;
+            border-bottom: 6px solid transparent;
+            border-right: 6px solid #FFFFFF;
+        }
+        .bubble-right::before {
+            content: "";
+            position: absolute;
+            right: -6px;
+            top: 14px;
+            width: 0;
+            height: 0;
+            border-top: 6px solid transparent;
+            border-bottom: 6px solid transparent;
+            border-left: 6px solid #95EC69;
+        }
+    </style>
+<style>
+        body {
+          min-height: max(884px, 100dvh);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-wechat-bg font-display h-screen flex flex-col overflow-hidden text-text-dark">
+<header class="flex-none bg-wechat-bg border-b border-[#DCDCDC] pt-12 pb-3 px-4 sticky top-0 z-20">
+<div class="flex items-center justify-between">
+<button class="flex items-center justify-center size-10 text-black hover:bg-black/5 rounded-full transition-colors -ml-2">
+<span class="material-symbols-outlined !text-[24px]">arrow_back_ios_new</span>
+</button>
+<div class="flex flex-col items-center">
+<h1 class="text-[17px] font-semibold text-black tracking-tight">Little Sunshine</h1>
+</div>
+<button class="flex items-center justify-center size-10 text-black hover:bg-black/5 rounded-full transition-colors -mr-2">
+<span class="material-symbols-outlined !text-[24px]">more_horiz</span>
+</button>
+</div>
+</header>
+<main class="flex-1 overflow-y-auto p-4 space-y-5 scroll-smooth bg-wechat-bg">
+<div class="flex justify-center pt-2">
+<span class="text-xs text-[#999999] px-2 py-1">10:23</span>
+</div>
+<div class="flex items-start gap-3 group">
+<div class="size-10 shrink-0 rounded bg-white overflow-hidden shadow-subtle mt-0.5">
+<img alt="Smiling sun avatar for AI companion" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDU1KrDXQbLbtBRroQD4CMvkSe0_bJjIIbDh8KZWRort2dAnZhz_q-RvC6xE1oHrwGuxMHn4Rf9NsQjxnAouMOmU9DLTWOn-GSQQ9wEaYpsMWrQVZ0hU70UFS27-3JE2h4goqoQnXrn7XCGnG-Z9NrKHo0HtmH7d4AIEvUtARHgysbyMxhGlWXFgRZdHAdlh8ZQRgvcPlmTeZcY1VhUoKn-JYZdKrnB6Rt3seFBF7Ko7U50Qm3BK1S-jKgDeT9lmiWc2cJZMhhR3K4"/>
+</div>
+<div class="flex flex-col gap-1 max-w-[70%]">
+<div class="relative px-3 py-2.5 bg-white rounded-lg shadow-sm bubble-left">
+<p class="text-[16px] leading-snug text-black">Hi there! How is your energy level today?</p>
+</div>
+</div>
+</div>
+<div class="flex items-start gap-3 justify-end group">
+<div class="flex flex-col gap-1 max-w-[70%] items-end">
+<div class="relative px-3 py-2.5 bg-wechat-green rounded-lg shadow-sm bubble-right">
+<p class="text-[16px] leading-snug text-black">Feeling a bit drained, to be honest.</p>
+</div>
+</div>
+<div class="size-10 shrink-0 rounded bg-white overflow-hidden shadow-subtle mt-0.5">
+<img alt="User profile photo" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBPdOfJDtC96y0UcxABH9xyuzPbKkXaksPHaetcgJ-0v9BPTM-H6hgfqKtAL0hcgKy1vtGRQ0CHJ1bbbU6-ZnnqW4XXFtMksVRBGeHuY8-EUEDTdFc8DUmPxriailWTfmX48SdZ-foutx5a037EiUTxC2iP68zq2DgxnEHJlZ-tmfVwcgJKmk_0hPLJQ6WQZKlan5N6yoiAb6zscPMzS0cvdHc5QH25BAGZzWQOovAfloinyx5emsrCF3zSa28ISucSuomPYp4Gigw"/>
+</div>
+</div>
+<div class="flex items-start gap-3 group">
+<div class="size-10 shrink-0 rounded bg-white overflow-hidden shadow-subtle mt-0.5">
+<img alt="Smiling sun avatar for AI companion" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBBf-7-oui8zhS_empfqZBUGSGjBnabzMQu9PX7Ug6EzRqfcWcydtyK49RuZsKZp-ex1eGkjsgCqmgQEL7P5LkxUMnOL-h609_Hf6CzI-_Jknw_J4117NZZx5PN30gzbUIEZ4sCI7aauMfy6RC0LfAWVp4NJ6gLEaX6Z_QM3h6A94SJITBz1ibVt7Td-xd-PB3Z31An36JO5GBkRJ0RPDRpvGWQUXSlSSZMJysPwj-uH8UIR8i2GXFcC68vMJdZHJn5c_Xm8UT_D_Q"/>
+</div>
+<div class="flex flex-col gap-1 max-w-[70%]">
+<div class="relative px-3 py-2.5 bg-white rounded-lg shadow-sm bubble-left">
+<p class="text-[16px] leading-snug text-black">I hear you. It's okay to not be at 100% all the time. Do you want to vent about what's draining you, or would you prefer a distraction?</p>
+</div>
+</div>
+</div>
+<div class="flex items-start gap-3 justify-end group">
+<div class="flex flex-col gap-1 max-w-[70%] items-end">
+<div class="relative px-3 py-2.5 bg-wechat-green rounded-lg shadow-sm bubble-right">
+<p class="text-[16px] leading-snug text-black">A distraction would be nice actually.</p>
+</div>
+</div>
+<div class="size-10 shrink-0 rounded bg-white overflow-hidden shadow-subtle mt-0.5">
+<img alt="User profile photo" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAPMg0HkSE7mzzaitQF6StrxamBo45Vj_h_oyaAWfvUFiL8RnwWafSnL0bhoQS2NAFiaK37oBjNhCDWgVAdJVOBxjTcykQBtfv_KQcFrKm-3yU9JgY8WCIPxfyvox6kajblmo1bI--o-KGKA1DJsHvlR788SLTS2DO0tGnkI8mib_-c_87_OzN156q951Sz8UNr6dg2Xb5pTm9mbzdavt4hpCDxhnYiMJHmlL0K932e_08pP3UaNRD04pI6GRexWevx1nFQm9i6uBs"/>
+</div>
+</div>
+<div class="flex items-start gap-3 group">
+<div class="size-10 shrink-0 rounded bg-white overflow-hidden shadow-subtle mt-0.5">
+<img alt="Smiling sun avatar for AI companion" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDGAiBnUZA8Mk3oNG3JP5XKFO2uSTSXx8H9ObH2lwX3k_wSiGTnLBK7vjMl2x5OQErfw5MvH_ENWGhanimGgIcnujDWYxKVU_nd2tHIn9AyoOGzo7mJlDalhOqFxl22knm5S3ROLMpsYU-cmPfpCUefygGZHQ1GVJcDjlAjwbn_Ua1W02fxXlR9Ohg20IdS2Da3N4HiDvEdrq0GDIU5qFleTydFWB2ziDbwstTuE594pcy-IfBGMUyEa3sPWM9cqwixCdqSeEIQ2iM"/>
+</div>
+<div class="flex flex-col gap-1">
+<div class="relative px-4 py-3 bg-white rounded-lg shadow-sm flex items-center gap-1 h-[42px] bubble-left">
+<div class="typing-dot size-1.5 bg-slate-400 rounded-full"></div>
+<div class="typing-dot size-1.5 bg-slate-400 rounded-full"></div>
+<div class="typing-dot size-1.5 bg-slate-400 rounded-full"></div>
+</div>
+</div>
+</div>
+<div class="h-20"></div>
+</main>
+<footer class="flex-none bg-wechat-bar border-t border-[#DCDCDC] pb-safe">
+<div class="bg-wechat-bg/80 backdrop-blur-sm pb-2 pt-1 px-4 -mt-10 mb-1 absolute w-full transform -translate-y-full left-0 z-10 transition-all">
+<div class="flex gap-2 overflow-x-auto pb-1 scrollbar-hide no-scrollbar">
+<button class="shrink-0 text-xs font-medium text-gray-600 bg-white border border-gray-200 px-3 py-1.5 rounded-full hover:bg-gray-50 active:bg-gray-100 transition-colors shadow-sm">
+                    🍔 What did you eat today?
+                </button>
+<button class="shrink-0 text-xs font-medium text-gray-600 bg-white border border-gray-200 px-3 py-1.5 rounded-full hover:bg-gray-50 active:bg-gray-100 transition-colors shadow-sm">
+                    🎬 Any good shows lately?
+                </button>
+<button class="shrink-0 text-xs font-medium text-gray-600 bg-white border border-gray-200 px-3 py-1.5 rounded-full hover:bg-gray-50 active:bg-gray-100 transition-colors shadow-sm">
+                    🤣 Tell me something funny!
+                </button>
+</div>
+</div>
+<div class="flex items-end gap-2 px-3 py-2 min-h-[56px] bg-wechat-bar relative z-20">
+<button class="flex items-center justify-center size-9 mb-[3px] text-gray-800 shrink-0 active:opacity-50">
+<span class="material-symbols-outlined text-[28px] stroke-[0.5]">wifi_tethering</span>
+</button>
+<div class="flex-1 bg-white rounded-[6px] transition-all flex items-center min-h-[40px] mb-[2px]">
+<input class="w-full bg-transparent border-none text-black placeholder-gray-400 focus:ring-0 text-[16px] px-3 py-2" placeholder="" type="text"/>
+</div>
+<button class="flex items-center justify-center size-9 mb-[3px] text-gray-800 shrink-0 active:opacity-50">
+<span class="material-symbols-outlined text-[28px]">sentiment_satisfied</span>
+</button>
+<button class="flex items-center justify-center size-9 mb-[3px] text-gray-800 shrink-0 active:opacity-50 border border-gray-800 rounded-full h-7 w-7 mt-1.5 self-end p-0">
+<span class="material-symbols-outlined text-[20px] font-bold">add</span>
+</button>
+</div>
+<div class="h-6 w-full flex justify-center items-end pb-2 bg-wechat-bar">
+<div class="w-32 h-1.5 bg-black/20 rounded-full"></div>
+</div>
+</footer>
+
+</body></html>

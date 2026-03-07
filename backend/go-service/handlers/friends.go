@@ -111,6 +111,19 @@ func (h *FriendHandler) GetPersonaDetail(c *gin.Context) {
 		userID, personaID,
 	).Scan(&isAdded)
 
+	// 如果已是好友，查询会话ID
+	var conversationID string
+	if isAdded {
+		var convID int64
+		cErr := database.DB.QueryRow(
+			"SELECT id FROM conversations WHERE user_id = $1 AND persona_id = $2 AND status = 0",
+			userID, personaID,
+		).Scan(&convID)
+		if cErr == nil {
+			conversationID = fmt.Sprintf("%d", convID)
+		}
+	}
+
 	utils.Success(c, gin.H{
 		"persona_id":       persona.ID,
 		"name":             persona.Name,
@@ -121,6 +134,7 @@ func (h *FriendHandler) GetPersonaDetail(c *gin.Context) {
 		"hobbies":          persona.Hobbies,
 		"sample_dialogues": persona.SampleDialogues,
 		"is_added":         isAdded,
+		"conversation_id":  conversationID,
 		"unlock_type":      persona.UnlockType,
 	})
 }

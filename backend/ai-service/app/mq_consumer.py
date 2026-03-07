@@ -214,7 +214,7 @@ async def _get_user_profile(user_id: int, context_manager: ContextManager) -> Op
         conn = psycopg2.connect(settings.database_url, cursor_factory=RealDictCursor)
         cur = conn.cursor()
         cur.execute(
-            "SELECT nickname, gender FROM user_profiles WHERE user_id = %s",
+            "SELECT u.nickname, up.profile_tags FROM users u LEFT JOIN user_profiles up ON up.user_id = u.id WHERE u.id = %s",
             (user_id,),
         )
         row = cur.fetchone()

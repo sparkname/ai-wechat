@@ -67,16 +67,22 @@ func (h *DiscoverHandler) GetDailyTopics(c *gin.Context) {
 		personaIDs = append(personaIDs, id)
 	}
 
+	// 如果没有可用的AI角色，返回空话题列表
+	if len(personaIDs) == 0 {
+		utils.Success(c, gin.H{
+			"date":   today,
+			"topics": topics,
+		})
+		return
+	}
+
 	// 基于日期选择不同话题（简单的日期hash）
 	dayIndex := time.Now().YearDay() % len(topicTemplates)
 	for i := 0; i < 3 && i < len(topicTemplates); i++ {
 		idx := (dayIndex + i) % len(topicTemplates)
 		tpl := topicTemplates[idx]
 
-		personaIdx := 0
-		if i < len(personaIDs) {
-			personaIdx = i
-		}
+		personaIdx := i % len(personaIDs)
 
 		topics = append(topics, TopicItem{
 			TopicID:            fmt.Sprintf("tp_%s_%03d", today, i+1),

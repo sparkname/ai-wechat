@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#EDEDED">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>AI陪聊伴侣</title>
+
+  <!-- TailwindCSS CDN with plugins -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: { 
+        extend: {
+          colors: {
+            "wechat-green": "#07C160",
+            "wechat-green-press": "#06AD56",
+            "wechat-green-light": "#E8F8EE",
+            "wechat-bg": "#EDEDED",
+            "wechat-text": "#191919",
+            "wechat-text-sec": "#7f7f7f",
+            "wechat-bar": "#F7F7F7",
+            "wechat-bubble-green": "#95EC69",
+            "wechat-border": "#E5E5E5",
+            "wechat-pinned": "#F7F7F7",
+            "wechat-grey": "#EDEDED",
+            "danger": "#FF3B30",
+          },
+          fontFamily: {
+            "display": ["Plus Jakarta Sans", "Noto Sans SC", "sans-serif"]
+          },
+          borderRadius: {
+            "avatar": "6px",
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200..800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Material Symbols -->
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body class="font-display bg-wechat-bg text-wechat-text overflow-hidden select-none antialiased" style="min-height: max(884px, 100dvh)">
+  <!-- SPA Root Container -->
+  <div id="app" class="h-screen w-full max-w-[430px] mx-auto relative overflow-hidden bg-white shadow-xl flex flex-col" style="min-height: max(884px, 100dvh)">
+    <!-- Splash Placeholder -->
+    <div class="h-full bg-gradient-to-br from-[#07C160] to-[#05a34e] flex items-center justify-center">
+      <div class="w-5 h-5 border-2 border-white/40 border-t-white rounded-full animate-spin"></div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed top-0 left-0 right-0 flex flex-col items-center z-[9999] pointer-events-none" style="padding-top:env(safe-area-inset-top, 0px)"></div>
+
+  <!-- Confirm Dialog Container -->
+  <div id="confirm-container"></div>
+
+  <!-- Loading Overlay -->
+  <div id="loading-overlay" class="fixed inset-0 bg-black/20 z-[9998] hidden flex items-center justify-center">
+    <div class="bg-white rounded-xl px-8 py-6 shadow-xl flex flex-col items-center">
+      <div class="w-8 h-8 border-3 border-[#07C160] border-t-transparent rounded-full animate-spin mb-3"></div>
+      <span class="text-sm text-[#666]">请稍候...</span>
+    </div>
+  </div>
+
+  <!-- Scripts (顺序加载) -->
+  <script src="js/api.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/pages.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

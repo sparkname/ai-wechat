@@ -323,6 +323,14 @@ func (h *UserHandler) UpdateNotificationSettings(c *gin.Context) {
 		return
 	}
 
+	// 先确保记录存在（UPSERT）
+	database.DB.Exec(`
+		INSERT INTO notification_settings (id, user_id, care_push_enabled, topic_push_enabled, dnd_start, dnd_end, updated_at)
+		VALUES ($1, $2, true, true, '23:00', '07:00', NOW())
+		ON CONFLICT (user_id) DO NOTHING`,
+		utils.GenID(), userID,
+	)
+
 	// 动态构建更新
 	query := "UPDATE notification_settings SET updated_at = NOW()"
 	args := []interface{}{}

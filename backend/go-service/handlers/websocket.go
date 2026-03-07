@@ -1,6 +1,7 @@
 package handlers
 
 import (
+	"context"
 	"encoding/json"
 	"fmt"
 	"log"
@@ -171,7 +172,7 @@ func (h *WSHandler) readPump(client *WSClient) {
 	client.Conn.SetPongHandler(func(string) error {
 		client.Conn.SetReadDeadline(time.Now().Add(60 * time.Second))
 		// 续期在线状态
-		database.RDB.Set(nil, fmt.Sprintf("online:%d", client.UserID), "1", 10*time.Minute)
+		database.RDB.Set(context.Background(), fmt.Sprintf("online:%d", client.UserID), "1", 10*time.Minute)
 		return nil
 	})
 
@@ -194,10 +195,13 @@ func (h *WSHandler) readPump(client *WSClient) {
 				if msgType, ok := msg["type"].(string); ok {
 					switch msgType {
 					case "ping":
+						// 重置ReadDeadline，防止连接超时断开
+						client.Conn.SetReadDeadline(time.Now().Add(60 * time.Second))
 						pongMsg, _ := json.Marshal(map[string]string{"type": "pong"})
 						client.Send <- pongMsg
 					case "typing":
 						// 用户正在输入（可以用于分析等）
+						client.Conn.SetReadDeadline(time.Now().Add(60 * time.Second))
 					}
 				}
 			}

@@ -72,10 +72,21 @@ func (h *AuthHandler) SendSMS(c *gin.Context) {
 	pipe.Expire(ctx, limitKey, time.Hour)
 	pipe.Exec(ctx)
 
-	// TODO: 调用阿里云短信API发送验证码
-	// 开发环境直接打印
+	// 开发模式：直接在响应中返回验证码（跳过真实短信发送）
 	log.Printf("[SMS] Send code %s to %s", code, req.Phone)
 
+	if h.cfg.Server.Mode != "release" {
+		// 非生产环境：响应体中直接携带验证码，方便调试
+		utils.SuccessWithMsg(c, "验证码已发送（开发模式）", gin.H{
+			"expire_seconds":   300,
+			"cooldown_seconds": 60,
+			"dev_code":         code, // ⚠️ 仅开发环境，生产必须移除
+		})
+		return
+	}
+
+	// TODO: 生产环境 - 接入真实短信服务（阿里云/腾讯云）
+	// 示例：aliyun.SendSMS(req.Phone, code)
 	utils.SuccessWithMsg(c, "验证码已发送", gin.H{
 		"expire_seconds":   300,
 		"cooldown_seconds": 60,
@@ -151,6 +162,9 @@ func (h *AuthHandler) SMSLogin(c *gin.Context) {
 
 		// 创建用户相关记录
 		h.initNewUser(user.ID)
+
+		// 为新用户分配默认AI好友（小太阳）并创建会话
+		h.assignDefaultFriend(user.ID)
 
 		// 绑定手机号认证
 		database.DB.Exec(`
@@ -247,6 +261,9 @@ func (h *AuthHandler) WeChatLogin(c *gin.Context) {
 
 		h.initNewUser(userID)
 
+		// 为新用户分配默认AI好友（小太阳）并创建会话
+		h.assignDefaultFriend(userID)
+
 		database.DB.Exec(`
 			INSERT INTO user_auth_bindings (id, user_id, auth_type, auth_id, auth_data, created_at)
 			VALUES ($1, $2, 'wechat', $3, $4, NOW())`,
@@ -333,6 +350,11 @@ func (h *AuthHandler) GuestEnter(c *gin.Context) {
 	}
 
 	accessToken, _ := utils.GenerateAccessToken(&h.cfg.JWT, userID, 0)
+	refreshToken, _ := utils.GenerateRefreshToken(&h.cfg.JWT, userID, 0)
+
+	// 存储refresh token到Redis
+	ctx := context.Background()
+	database.RDB.Set(ctx, fmt.Sprintf("auth:token:%d", userID), refreshToken, h.cfg.JWT.RefreshTokenTTL)
 
 	// 获取默认好友信息
 	var persona struct {
@@ -347,10 +369,11 @@ func (h *AuthHandler) GuestEnter(c *gin.Context) {
 	).Scan(&persona.ID, &persona.Name, &persona.AvatarURL, &persona.PersonalityType)
 
 	utils.Success(c, gin.H{
-		"user_id":      fmt.Sprintf("guest_%d", userID),
-		"access_token": accessToken,
-		"expires_in":   86400,
-		"user_type":    0,
+		"user_id":       fmt.Sprintf("%d", userID),
+		"access_token":  accessToken,
+		"refresh_token": refreshToken,
+		"expires_in":    86400,
+		"user_type":     0,
 		"quota": gin.H{
 			"total": 20,
 			"used":  0,
@@ -488,6 +511,15 @@ func (h *AuthHandler) assignDefaultFriend(userID int64) {
 			utils.TruncateString(greeting, 30), convID,
 		)
 	}
+
+	// 为新用户创建欢迎系统通知
+	notifID := utils.GenID()
+	database.DB.Exec(`
+		INSERT INTO system_notifications (id, user_id, title, content, notification_type, created_at)
+		VALUES ($1, $2, '欢迎加入AI陪聊伴侣！', '你好呀！欢迎来到AI陪聊伴侣 💫 小太阳已经在消息列表等你啦，点击开始聊天吧！有任何问题可以在系统通知中查看哦~', 'welcome', NOW())
+		ON CONFLICT DO NOTHING`,
+		notifID, userID,
+	)
 }
 
 // mergeGuestData 合并游客数据到注册用户

@@ -11,7 +11,7 @@ CREATE EXTENSION IF NOT EXISTS "pgcrypto";
 -- =====================================================
 CREATE TABLE users (
     id              BIGINT PRIMARY KEY,                       -- 雪花算法分布式ID
-    phone           VARCHAR(64),                              -- AES加密存储的手机号
+    phone           VARCHAR(256),                              -- AES加密存储的手机号
     phone_hash      VARCHAR(64) UNIQUE,                       -- 手机号SHA256哈希(用于唯一性校验)
     nickname        VARCHAR(60) NOT NULL DEFAULT '新用户',
     avatar_url      VARCHAR(500) DEFAULT '',

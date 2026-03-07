@@ -109,6 +109,7 @@ func setupRouter(cfg *config.Config) *gin.Engine {
 	uploadHandler := handlers.NewUploadHandler(cfg)
 	systemHandler := handlers.NewSystemHandler(cfg)
 	wsHandler := handlers.NewWSHandler(cfg)
+	articleHandler := handlers.NewArticleHandler()
 
 	// ---- API路由 ----
 	api := r.Group("/api/v1")
@@ -127,19 +128,19 @@ func setupRouter(cfg *config.Config) *gin.Engine {
 		chat := api.Group("/chat", middleware.AuthMiddleware(&cfg.JWT))
 		{
 			chat.GET("/conversations", chatHandler.GetConversations)
-			chat.GET("/conversations/:id/messages", chatHandler.GetMessages)
-			chat.POST("/messages/send", chatHandler.SendMessage)
-			chat.PUT("/conversations/:id/pin", chatHandler.PinConversation)
-			chat.DELETE("/conversations/:id", chatHandler.DeleteConversation)
-			chat.DELETE("/messages/:id", chatHandler.DeleteMessage)
-			chat.POST("/conversations/:id/read", chatHandler.MarkRead)
+			chat.GET("/conversations/:conversation_id/messages", chatHandler.GetMessages)
+			chat.POST("/conversations/:conversation_id/send", chatHandler.SendMessage)
+			chat.PUT("/conversations/:conversation_id/pin", chatHandler.PinConversation)
+			chat.DELETE("/conversations/:conversation_id", chatHandler.DeleteConversation)
+			chat.DELETE("/messages/:msg_id", chatHandler.DeleteMessage)
+			chat.POST("/conversations/:conversation_id/read", chatHandler.MarkRead)
 		}
 
 		// --- 好友模块 ---
 		friends := api.Group("/friends")
 		{
 			friends.GET("/personas", middleware.OptionalAuthMiddleware(&cfg.JWT), friendHandler.GetPersonas)
-			friends.GET("/personas/:id", middleware.OptionalAuthMiddleware(&cfg.JWT), friendHandler.GetPersonaDetail)
+			friends.GET("/personas/:persona_id", middleware.OptionalAuthMiddleware(&cfg.JWT), friendHandler.GetPersonaDetail)
 			friends.POST("/add", middleware.AuthMiddleware(&cfg.JWT), friendHandler.AddFriend)
 			friends.GET("/list", middleware.AuthMiddleware(&cfg.JWT), friendHandler.GetFriends)
 		}
@@ -152,7 +153,7 @@ func setupRouter(cfg *config.Config) *gin.Engine {
 			user.POST("/avatar/upload", middleware.RegisteredOnlyMiddleware(), userHandler.UploadAvatar)
 			user.GET("/stats", userHandler.GetStats)
 			user.GET("/notifications/settings", userHandler.GetNotificationSettings)
-			user.PUT("/notifications/settings", middleware.RegisteredOnlyMiddleware(), userHandler.UpdateNotificationSettings)
+			user.PUT("/notifications/settings", userHandler.UpdateNotificationSettings)
 			user.POST("/deactivate", middleware.RegisteredOnlyMiddleware(), userHandler.Deactivate)
 			user.POST("/deactivate/cancel", middleware.RegisteredOnlyMiddleware(), userHandler.CancelDeactivate)
 		}
@@ -161,6 +162,20 @@ func setupRouter(cfg *config.Config) *gin.Engine {
 		discover := api.Group("/discover")
 		{
 			discover.GET("/daily-topics", middleware.OptionalAuthMiddleware(&cfg.JWT), discoverHandler.GetDailyTopics)
+			discover.POST("/topics", middleware.AuthMiddleware(&cfg.JWT), articleHandler.CreateTopic)
+			discover.GET("/topics", middleware.OptionalAuthMiddleware(&cfg.JWT), articleHandler.GetUserTopics)
+		}
+
+		// --- 文章模块 ---
+		articles := api.Group("/articles")
+		{
+			articles.GET("", middleware.OptionalAuthMiddleware(&cfg.JWT), articleHandler.GetArticles)
+			articles.GET("/:article_id", middleware.OptionalAuthMiddleware(&cfg.JWT), articleHandler.GetArticleDetail)
+			articles.POST("", middleware.AuthMiddleware(&cfg.JWT), articleHandler.CreateArticle)
+			articles.POST("/:article_id/like", middleware.AuthMiddleware(&cfg.JWT), articleHandler.LikeArticle)
+			articles.DELETE("/:article_id/like", middleware.AuthMiddleware(&cfg.JWT), articleHandler.UnlikeArticle)
+			articles.POST("/follow", middleware.AuthMiddleware(&cfg.JWT), articleHandler.FollowUser)
+			articles.DELETE("/follow", middleware.AuthMiddleware(&cfg.JWT), articleHandler.UnfollowUser)
 		}
 
 		// --- 上传模块 (需登录) ---
@@ -174,6 +189,8 @@ func setupRouter(cfg *config.Config) *gin.Engine {
 		{
 			system.GET("/health", systemHandler.Health)
 			system.GET("/config", systemHandler.GetConfig)
+			system.GET("/notifications", middleware.AuthMiddleware(&cfg.JWT), articleHandler.GetSystemNotifications)
+			system.POST("/notifications/read", middleware.AuthMiddleware(&cfg.JWT), articleHandler.MarkNotificationRead)
 		}
 	}
 
